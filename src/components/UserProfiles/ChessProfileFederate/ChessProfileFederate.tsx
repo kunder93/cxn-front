@@ -98,7 +98,7 @@ const ChessProfileFederate = (): React.JSX.Element => {
                         {federateStatus.state === FederateState.IN_PROGRESS && <InProgressInfo />}
                         {federateStatus.state === FederateState.FEDERATE && (
                             <FederateInfo
-                                dniLastUpdate={federateStatus.dniLastUpdate.toString()}
+                                dniLastUpdate={federateStatus.dniLastUpdate}
                                 setUploadDniform={setUploadDniform}
                                 autoRenew={federateStatus.autoRenew}
                             />
@@ -107,13 +107,29 @@ const ChessProfileFederate = (): React.JSX.Element => {
                 </Accordion.Item>
             </Accordion>
 
-            <Modal show={uploadDniform} onHide={() => { setUploadDniform(false); }} centered>
+            <Modal
+                show={uploadDniform}
+                onHide={() => {
+                    setUploadDniform(false)
+                }}
+                centered
+            >
                 <StyledModalHeader>Actualizar DNI</StyledModalHeader>
                 <Modal.Body>
-                    <UpdateDniForm setFederateState={setFederateState} closeModal={() => { setUploadDniform(false); }} />
+                    <UpdateDniForm
+                        setFederateState={setFederateState}
+                        closeModal={() => {
+                            setUploadDniform(false)
+                        }}
+                    />
                 </Modal.Body>
                 <Modal.Footer>
-                    <CloseModalButton variant="danger" onClick={() => { setUploadDniform(false); }}>
+                    <CloseModalButton
+                        variant="danger"
+                        onClick={() => {
+                            setUploadDniform(false)
+                        }}
+                    >
                         Cerrar
                     </CloseModalButton>
                 </Modal.Footer>

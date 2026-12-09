@@ -81,9 +81,15 @@ const LoginForm = (): React.JSX.Element => {
     const [alertMessage, setAlertMessage] = useState('')
     const [showRecoverPasswordModal, setShowRecoverPasswordModal] = useState(false)
 
-    const closeAlert = () => { setAlertMessage(''); }
-    const openRecoverModal = () => { setShowRecoverPasswordModal(true); }
-    const closeRecoverModal = () => { setShowRecoverPasswordModal(false); }
+    const closeAlert = () => {
+        setAlertMessage('')
+    }
+    const openRecoverModal = () => {
+        setShowRecoverPasswordModal(true)
+    }
+    const closeRecoverModal = () => {
+        setShowRecoverPasswordModal(false)
+    }
 
     const handleSubmit = async (values: LoginFormValues, actions: FormikHelpers<LoginFormValues>) => {
         try {
@@ -93,7 +99,7 @@ const LoginForm = (): React.JSX.Element => {
             await navigate(ROUTES.MYPROFILE_ROUTE)
         } catch (error) {
             const axiosError = error as AxiosError<{ content?: string }>
-            const serverMessage = axiosError.response?.data?.content
+            const serverMessage = axiosError.response?.data.content
             setAlertMessage(serverMessage || 'No se pudo iniciar sesión. Revisa tus datos o inténtalo más tarde.')
         } finally {
             actions.setSubmitting(false)
@@ -104,12 +110,7 @@ const LoginForm = (): React.JSX.Element => {
         <>
             <ResponsiveLoginContainer>
                 <h1>Zona de socios</h1>
-                <Formik
-                    initialValues={INITIAL_LOGIN_VALUES}
-                    onSubmit={handleSubmit}
-                    validationSchema={LogInValidationSchema}
-                    validateOnChange
-                >
+                <Formik initialValues={INITIAL_LOGIN_VALUES} onSubmit={handleSubmit} validationSchema={LogInValidationSchema} validateOnChange>
                     {({ errors, touched, isSubmitting, isValid, dirty }) => (
                         <Form noValidate>
                             <StyledRow>
@@ -146,12 +147,7 @@ const LoginForm = (): React.JSX.Element => {
 
                             <ForgotPasswordRow>
                                 <Col xs={12}>
-                                    <Button
-                                        type="button"
-                                        variant="link"
-                                        className="forgot-password-btn"
-                                        onClick={openRecoverModal}
-                                    >
+                                    <Button type="button" variant="link" className="forgot-password-btn" onClick={openRecoverModal}>
                                         ¿Olvidaste tu contraseña?
                                     </Button>
                                 </Col>
@@ -168,8 +164,7 @@ const LoginForm = (): React.JSX.Element => {
                                     >
                                         {isSubmitting ? (
                                             <>
-                                                <Spinner as="span" animation="border" size="sm" aria-hidden="true" />{' '}
-                                                <output>Accediendo...</output>
+                                                <Spinner as="span" animation="border" size="sm" aria-hidden="true" /> <output>Accediendo...</output>
                                             </>
                                         ) : (
                                             'Acceder'

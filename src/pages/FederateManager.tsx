@@ -117,7 +117,7 @@ export const FederateManager = (): React.JSX.Element => {
                     <FederateStateCell
                         state={value}
                         dni={row.original.dni}
-                        isLoading={!!loadingByDni[row.original.dni]}
+                        isLoading={loadingByDni[row.original.dni]}
                         onAction={() => void handleConfirmCancel(row.original.dni)}
                     />
                 )
