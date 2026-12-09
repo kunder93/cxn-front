@@ -21,21 +21,21 @@ const ModalBody = styled(Modal.Body)`
     }
 `
 
-const RemoveMemberFromTeamModal: React.FC<RemoveMemberFromTeamModalProps> = (props) => {
+const RemoveMemberFromTeamModal: React.FC<RemoveMemberFromTeamModalProps> = ({ team, removeMemberFromTeam, memberEmail, ...modalProps }) => {
     const { showNotification } = useNotificationContext()
 
     const [isLoading, setIsLoading] = useState(false)
 
     // Si no hay equipo seleccionado, retorna null y no renderiza nada
-    if (!props.team) {
+    if (!team) {
         return null
     }
 
     return (
-        <Modal {...props}>
+        <Modal {...modalProps}>
             <Modal.Header closeButton>
                 <Modal.Title>
-                    Eliminar miembro con email: {props.memberEmail} del equipo: {props.team.name}
+                    Eliminar miembro con email: {memberEmail} del equipo: {team.name}
                 </Modal.Title>
             </Modal.Header>
             <ModalBody>
@@ -43,11 +43,10 @@ const RemoveMemberFromTeamModal: React.FC<RemoveMemberFromTeamModalProps> = (pro
                     variant="danger"
                     onClick={() => {
                         setIsLoading(true)
-                        props
-                            .removeMemberFromTeam(props.memberEmail, props.team?.name ?? '')
+                        removeMemberFromTeam(memberEmail, team.name)
                             .then(() => {
                                 showNotification('Eliminado correctamente.', NotificationType.Success)
-                                props.onHide?.()
+                                modalProps.onHide?.()
                             })
                             .catch(() => {
                                 showNotification('Error eliminando el integrante del equipo.', NotificationType.Error)
@@ -59,7 +58,7 @@ const RemoveMemberFromTeamModal: React.FC<RemoveMemberFromTeamModalProps> = (pro
                 >
                     Eliminar
                 </Button>
-                <Button variant="secondary" onClick={props.onHide} hidden={isLoading}>
+                <Button variant="secondary" onClick={modalProps.onHide} hidden={isLoading}>
                     Cancelar
                 </Button>
             </ModalBody>

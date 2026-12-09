@@ -11,8 +11,8 @@
     "skipLibCheck": true,
     "esModuleInterop": true, 
     "allowSyntheticDefaultImports": true,
-    "strictPropertyInitialization": true, // Genera un error si las propiedades de la clase no se inicializan en el constructor
-    "noImplicitOverride": true, // Genera un error si un método decorado con `@override` no está realmente sobrescribiendo un método de la clase base
+    "strictPropertyInitialization": true, 
+    "noImplicitOverride": true,
     "strict": true,
     "incremental": true,
     "forceConsistentCasingInFileNames": true,
@@ -22,11 +22,10 @@
     "resolveJsonModule": true,
     "isolatedModules": true,
     "noEmit": true,
-    "noImplicitThis": true, //Error si se utiliza 'this' dentro de uan function sin tipo.
-    //Variables no utilizadas
+    "noImplicitThis": true, 
     "noUnusedLocals": true, 
     "noUnusedParameters": true,
-    "noImplicitReturns" : true, //Error si funcion no tiene retorno.
+    "noImplicitReturns" : true, 
     "noImplicitAny" : true,
     "strictNullChecks" : true,
     "baseUrl": "src",
