@@ -51,7 +51,6 @@ const useAxios = <T>(url: string, method: Method = 'GET', payload?: unknown) => 
                 const axiosConfig: AxiosRequestConfig = {
                     headers: {
                         'Content-Type': 'application/json',
-                        'Access-Control-Allow-Origin': '*',
                         ...(userJwt && { Authorization: 'Bearer ' + userJwt })
                     },
                     method,

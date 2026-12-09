@@ -116,7 +116,6 @@ const MoreInfoForm = ({ initialTopic, formTitle, category }: MoreInfoFormProps):
         const axiosConfig = {
             headers: {
                 'Content-Type': 'application/json',
-                'Access-Control-Allow-Origin': '*'
             }
         }
         try {
