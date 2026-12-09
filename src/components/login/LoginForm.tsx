@@ -1,67 +1,90 @@
 import { useState } from 'react'
 import axios, { AxiosError, AxiosResponse } from 'axios'
 import { Formik, Form, Field, FormikHelpers, ErrorMessage } from 'formik'
+import { Button, Col, Row, Spinner } from 'react-bootstrap'
+import BootstrapForm from 'react-bootstrap/Form'
+import { useNavigate } from 'react-router-dom'
+import styled from 'styled-components'
 import { LOGIN_URL } from '../../resources/server_urls'
 import { useAppDispatch } from '../../store/hooks'
-import { useNavigate } from 'react-router-dom'
 import { setJwt } from '../../store/slices/user'
-import { Button, Col, Row, Spinner } from 'react-bootstrap'
 import { LogInValidationSchema } from '../../pages/validation/FormValidationSchemas'
-import BootstrapForm from 'react-bootstrap/Form'
 import { ButtonRow, ErrorAlert, ErrorTriangle, FormStyledContainer, StyledRow } from '../SignUpSingInCommonStyles'
 import { ROUTES } from '../../resources/routes-constants'
 import RecoverPasswordModal from './RecoverPasswordModal'
 
-/**
- * Interface representing the structure of login form values.
- * @interface LoginFormValues
- */
 export interface LoginFormValues {
     email: string
     password: string
 }
 
-/**
- * Interface representing the structure of the login response from the server.
- * @interface LoginAxiosResponse
- */
 interface LoginAxiosResponse {
     jwt: string
 }
 
-/**
- * LoginForm component allowing users to log in with their email and password.
- *
- * @returns {React.JSX.Element} The rendered LoginForm component.
- */
+const ResponsiveLoginContainer = styled(FormStyledContainer)`
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 1.5rem 1.25rem;
+    box-sizing: border-box;
+
+    h1 {
+        font-size: clamp(1.45rem, 4.5vw, 2rem);
+        margin-bottom: 1.25rem;
+        word-break: break-word;
+    }
+
+    form,
+    .row,
+    [class*='col'] {
+        max-width: 100%;
+        min-width: 0;
+    }
+
+    @media (max-width: 576px) {
+        padding: 1rem 0.85rem;
+        border-radius: 0;
+    }
+`
+
+const ForgotPasswordRow = styled(Row)`
+    margin-top: 0.25rem;
+    margin-bottom: 0.75rem;
+
+    .forgot-password-btn {
+        padding: 0.25rem 0;
+        font-size: 0.92rem;
+        text-align: left;
+        white-space: normal;
+    }
+`
+
+const SubmitButtonRow = styled(ButtonRow)`
+    margin-top: 0.5rem;
+
+    .login-submit-btn {
+        @media (max-width: 576px) {
+            width: 100%;
+        }
+    }
+`
+
+const INITIAL_LOGIN_VALUES: LoginFormValues = {
+    email: '',
+    password: ''
+}
+
 const LoginForm = (): React.JSX.Element => {
-    const initialValues: LoginFormValues = { email: '', password: '' }
     const dispatch = useAppDispatch()
     const navigate = useNavigate()
     const [alertMessage, setAlertMessage] = useState('')
     const [showRecoverPasswordModal, setShowRecoverPasswordModal] = useState(false)
 
-    /**
-     * Closes the alert by resetting the alert message state.
-     */
-    const closeAlert = () => {
-        setAlertMessage('')
-    }
-    const handleForgotPasswordClick = () => {
-        setShowRecoverPasswordModal(true)
-    }
+    const closeAlert = () => setAlertMessage('')
+    const openRecoverModal = () => setShowRecoverPasswordModal(true)
+    const closeRecoverModal = () => setShowRecoverPasswordModal(false)
 
-    const handleCloseModal = () => {
-        setShowRecoverPasswordModal(false)
-    }
-    /**
-     * Handles the form submission.
-     * Makes a POST request to the login URL with the form values,
-     * dispatches the JWT token to the Redux store, and navigates to the profile page.
-     *
-     * @param {LoginFormValues} values - The values from the login form.
-     * @param {FormikHelpers<LoginFormValues>} actions - Formik helper functions.
-     */
     const handleSubmit = async (values: LoginFormValues, actions: FormikHelpers<LoginFormValues>) => {
         try {
             const response: AxiosResponse<LoginAxiosResponse> = await axios.post(LOGIN_URL, values)
@@ -69,12 +92,9 @@ const LoginForm = (): React.JSX.Element => {
             actions.resetForm()
             await navigate(ROUTES.MYPROFILE_ROUTE)
         } catch (error) {
-            const axiosError = error as AxiosError<{ content: string }>
-            if (axiosError.response) {
-                setAlertMessage(axiosError.response.data.content)
-            } else {
-                setAlertMessage('Error: Recarga o inténtalo más tarde.')
-            }
+            const axiosError = error as AxiosError<{ content?: string }>
+            const serverMessage = axiosError.response?.data?.content
+            setAlertMessage(serverMessage || 'No se pudo iniciar sesión. Revisa tus datos o inténtalo más tarde.')
         } finally {
             actions.setSubmitting(false)
         }
@@ -82,69 +102,85 @@ const LoginForm = (): React.JSX.Element => {
 
     return (
         <>
-            <FormStyledContainer>
-                <h1>Zona de socios:</h1>
-                <Formik initialValues={initialValues} onSubmit={handleSubmit} validationSchema={LogInValidationSchema} validateOnChange>
+            <ResponsiveLoginContainer>
+                <h1>Zona de socios</h1>
+                <Formik
+                    initialValues={INITIAL_LOGIN_VALUES}
+                    onSubmit={handleSubmit}
+                    validationSchema={LogInValidationSchema}
+                    validateOnChange
+                >
                     {({ errors, touched, isSubmitting, isValid, dirty }) => (
-                        <Form>
+                        <Form noValidate>
                             <StyledRow>
-                                <Col>
-                                    <BootstrapForm.Label htmlFor="email">Correo electrónico:</BootstrapForm.Label>
+                                <Col xs={12}>
+                                    <BootstrapForm.Label htmlFor="email">Correo electrónico</BootstrapForm.Label>
                                     <Field
                                         as={BootstrapForm.Control}
                                         id="email"
                                         name="email"
-                                        type="text"
-                                        placeholder="Email"
+                                        type="email"
+                                        placeholder="tu-correo@ejemplo.com"
                                         autoComplete="email"
-                                        isInvalid={!!errors.email && touched.email}
-                                        className={errors.email && touched.email ? 'is-invalid' : ''}
+                                        isInvalid={Boolean(errors.email && touched.email)}
                                     />
-                                    <ErrorMessage component="div" name="email" className="invalid-feedback"></ErrorMessage>
-                                </Col>
-                            </StyledRow>
-                            <StyledRow>
-                                <Col>
-                                    <BootstrapForm.Label htmlFor="password">Contraseña:</BootstrapForm.Label>
-                                    <Field
-                                        as={BootstrapForm.Control}
-                                        id="password"
-                                        type="password"
-                                        name="password"
-                                        placeholder="Contraseña"
-                                        autoComplete="current-password"
-                                        isInvalid={!!errors.password && touched.password}
-                                        className={errors.password && touched.password ? 'is-invalid' : ''}
-                                    />
-                                    <ErrorMessage component="div" name="password" className="invalid-feedback"></ErrorMessage>
+                                    <ErrorMessage component="div" name="email" className="invalid-feedback" />
                                 </Col>
                             </StyledRow>
 
-                            <Row>
-                                <Col>
-                                    <BootstrapForm.Text className="text-muted">
-                                        <Button variant="link" className="p-0" onClick={handleForgotPasswordClick}>
-                                            ¿Olvidaste tu contraseña?
-                                        </Button>
-                                    </BootstrapForm.Text>
+                            <StyledRow>
+                                <Col xs={12}>
+                                    <BootstrapForm.Label htmlFor="password">Contraseña</BootstrapForm.Label>
+                                    <Field
+                                        as={BootstrapForm.Control}
+                                        id="password"
+                                        name="password"
+                                        type="password"
+                                        placeholder="Contraseña"
+                                        autoComplete="current-password"
+                                        isInvalid={Boolean(errors.password && touched.password)}
+                                    />
+                                    <ErrorMessage component="div" name="password" className="invalid-feedback" />
                                 </Col>
-                            </Row>
-                            <ButtonRow>
-                                <Col xs="auto">
-                                    <Button type="submit" variant="success" size="lg" disabled={!dirty || !isValid || isSubmitting}>
+                            </StyledRow>
+
+                            <ForgotPasswordRow>
+                                <Col xs={12}>
+                                    <Button
+                                        type="button"
+                                        variant="link"
+                                        className="forgot-password-btn"
+                                        onClick={openRecoverModal}
+                                    >
+                                        ¿Olvidaste tu contraseña?
+                                    </Button>
+                                </Col>
+                            </ForgotPasswordRow>
+
+                            <SubmitButtonRow>
+                                <Col xs={12} sm="auto">
+                                    <Button
+                                        type="submit"
+                                        variant="success"
+                                        size="lg"
+                                        className="login-submit-btn"
+                                        disabled={!dirty || !isValid || isSubmitting}
+                                    >
                                         {isSubmitting ? (
                                             <>
-                                                <Spinner as="span" animation="border" size="sm" aria-hidden="true" /> <output>Accediendo...</output>
+                                                <Spinner as="span" animation="border" size="sm" aria-hidden="true" />{' '}
+                                                <output>Accediendo...</output>
                                             </>
                                         ) : (
                                             'Acceder'
                                         )}
                                     </Button>
                                 </Col>
-                            </ButtonRow>
+                            </SubmitButtonRow>
+
                             {alertMessage && (
                                 <StyledRow>
-                                    <Col>
+                                    <Col xs={12}>
                                         <ErrorAlert variant="danger" onClose={closeAlert} dismissible>
                                             <ErrorTriangle /> {alertMessage}
                                         </ErrorAlert>
@@ -154,8 +190,8 @@ const LoginForm = (): React.JSX.Element => {
                         </Form>
                     )}
                 </Formik>
-            </FormStyledContainer>
-            <RecoverPasswordModal show={showRecoverPasswordModal} handleClose={handleCloseModal} />
+            </ResponsiveLoginContainer>
+            <RecoverPasswordModal show={showRecoverPasswordModal} handleClose={closeRecoverModal} />
         </>
     )
 }

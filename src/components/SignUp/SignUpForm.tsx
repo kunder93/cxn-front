@@ -1,41 +1,71 @@
 import { Formik, Form, FormikProps } from 'formik'
+import { Accordion } from 'react-bootstrap'
+import styled from 'styled-components'
 import { SignUpFormValidationSchema } from '../../pages/validation/FormValidationSchemas'
 import SignUpFormFirstStep from './FormSteps/SignUpFormFirstStep'
-import SignUpFormFourthStep from './FormSteps/SignUpFormFourthStep'
 import SignUpFormSecondStep from './FormSteps/SignUpFormSecondStep'
 import SignUpFormThirdStep from './FormSteps/SignUpFormThirdStep'
+import SignUpFormFourthStep from './FormSteps/SignUpFormFourthStep'
 import FormStepBar from './Common/FormStepBar'
 import { FormSteps, SignUpFormValues } from './SignUpFormTypes'
 import useFormSubmit from './CustomHooks/useFormSubmit'
 import useFormSteps from './CustomHooks/useFormSteps'
 import { FormStyledContainer } from '../../components/SignUpSingInCommonStyles'
-import { Accordion } from 'react-bootstrap'
-import styled from 'styled-components'
 
-const AccordionHeader = styled(Accordion.Header)`
-    padding: 0;
-    margin: 0;
-    button {
-        padding: 0.25em;
-        border-radius: 5px solid black;
+const StyledFormWrapper = styled(FormStyledContainer)`
+    width: 100%;
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 1rem;
+    box-sizing: border-box;
+
+    h1 {
+        font-size: clamp(1.5rem, 4vw, 2.1rem);
+        text-align: center;
+        margin-bottom: 1rem;
     }
-    h2 {
-        padding-left: 0.5em;
-        padding-right: 0.5em;
-        font-size: 100%;
-        margin: 0;
+
+    form {
+        width: 100%;
+        min-width: 0;
+    }
+
+    @media (max-width: 576px) {
+        padding: 0.75rem;
     }
 `
-const AccordionBody = styled(Accordion.Body)`
-    p {
-        font-size: 80%;
+
+const StyledAccordion = styled(Accordion)`
+    margin-bottom: 1.25rem;
+    width: 100%;
+
+    .accordion-button {
+        padding: 0.75rem 1rem;
+        font-size: 1rem;
+        font-weight: 600;
+        gap: 0.5rem;
+    }
+
+    .accordion-body {
+        padding: 0.85rem 1rem;
+        font-size: 0.95rem;
+        line-height: 1.5;
+
+        p:last-child {
+            margin-bottom: 0;
+        }
     }
 `
 
-/**
- * Initial values for the sign-up form.
- * @constant {SignUpFormValues}
- */
+const MEMBERSHIP_NOTES: readonly string[] = [
+    // Ajusta aquí las cuotas y condiciones vigentes de la temporada actual
+    'Cuota general de socio: 40 €/año (mayores de 18 años).',
+    'Cuota juvenil: 20 €/año (menores de 18 años).',
+    'Menores de 18 años dependientes económicamente de un socio adulto: 0 €.',
+    'Puedes fraccionar el pago de forma mensual.',
+    'Ficha federativa (para jugar competiciones oficiales y sumar ELO autonómico/nacional): 15 € a partir de 14 años y 0 € para menores de 14.'
+]
+
 const initialValues: SignUpFormValues = {
     email: '',
     name: '',
@@ -58,28 +88,14 @@ const initialValues: SignUpFormValues = {
     confidencialityTerms: false
 }
 
-/**
- * SignUpForm component for user registration.
- * It handles multi-step sign-up process and form validation.
- *
- * @component
- * @returns {React.JSX.Element} The rendered sign-up form component.
- */
 const SignUpForm = (): React.JSX.Element => {
     const { step, nextStep, previousStep } = useFormSteps(FormSteps.FirstStep)
     const handleSubmit = useFormSubmit()
 
-    /**
-     * Renders the appropriate step component based on the current step.
-     *
-     * @function
-     * @param {FormikProps<SignUpFormValues>} formikProps - The Formik props.
-     * @returns {React.JSX.Element | null} The rendered step component or null.
-     */
-    const renderStepComponent = (formikProps: FormikProps<SignUpFormValues>) => {
+    const renderStepComponent = (formikProps: FormikProps<SignUpFormValues>): React.JSX.Element | null => {
         switch (step) {
             case FormSteps.FirstStep:
-                return <SignUpFormFirstStep formikProps={formikProps} nextStepFunction={nextStep} previousStepFunction={() => ''} />
+                return <SignUpFormFirstStep formikProps={formikProps} nextStepFunction={nextStep} previousStepFunction={() => undefined} />
             case FormSteps.SecondStep:
                 return <SignUpFormSecondStep formikProps={formikProps} previousStepFunction={previousStep} nextStepFunction={nextStep} />
             case FormSteps.ThirdStep:
@@ -92,26 +108,18 @@ const SignUpForm = (): React.JSX.Element => {
     }
 
     return (
-        <FormStyledContainer>
-            <h1>¡ Solicita ser socio !</h1>
-            <Accordion>
+        <StyledFormWrapper>
+            <h1>¡Solicita ser socio!</h1>
+            <StyledAccordion>
                 <Accordion.Item eventKey="0">
-                    <AccordionHeader>
-                        <h2>Términos y condiciones generales</h2>
-                    </AccordionHeader>
-                    <AccordionBody>
-                        <p>Cuota de socio 2025: 40€/año si eres mayor de 18 años.</p>
-                        <p>Cuota de socio menores de 18 años: 20€/año</p>
-                        <p>Familiares menores de 18 años y dependientes economicamente de un socio mayor de 18 años: 0€.</p>
-                        <p>Posibilidad de pago fraccionado mensual.</p>
-                        <p>
-                            La ficha federativa tiene un coste adicional de 15€ para los socios mayores de 14 años que así lo deseen. Esta sirve para jugar
-                            torneos oficiales cuyo resultado computa para el ranking ELO.
-                        </p>
-                        <p>La ficha federativa a menores de 14 años tiene un coste de 0€.</p>
-                    </AccordionBody>
+                    <Accordion.Header>Información de cuotas y ficha federativa</Accordion.Header>
+                    <Accordion.Body>
+                        {MEMBERSHIP_NOTES.map((note) => (
+                            <p key={note}>{note}</p>
+                        ))}
+                    </Accordion.Body>
                 </Accordion.Item>
-            </Accordion>
+            </StyledAccordion>
             <Formik
                 initialValues={initialValues}
                 onSubmit={handleSubmit}
@@ -127,7 +135,7 @@ const SignUpForm = (): React.JSX.Element => {
                     </Form>
                 )}
             </Formik>
-        </FormStyledContainer>
+        </StyledFormWrapper>
     )
 }
 
