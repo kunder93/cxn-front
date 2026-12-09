@@ -87,14 +87,21 @@ const Popover = memo(({ message }: { message: string }) => {
 
     return (
         <>
-            <span ref={refs.setReference} {...getReferenceProps()}>
+            <span
+                ref={(node) => {
+                    refs.setReference(node)
+                }}
+                {...getReferenceProps()}
+            >
                 <StyledFaQuestionCircle />
             </span>
             {isOpen && (
                 <FloatingFocusManager context={context} modal={false}>
                     <StyledHelpMessageContainer
                         className="Popover"
-                        ref={refs.setFloating}
+                        ref={(node) => {
+                            refs.setFloating(node)
+                        }}
                         style={floatingStyles}
                         aria-labelledby={headingId}
                         {...getFloatingProps()}
