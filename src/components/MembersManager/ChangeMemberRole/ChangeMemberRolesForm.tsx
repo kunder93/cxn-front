@@ -97,7 +97,7 @@ const ChangeMemberRolesForm = ({ formikRef, initialFormData, updateLocalMemberRo
                     <CheckBoxesGroup>
                         {Object.values(UserRole).map((role) => (
                             <CheckBoxLabel key={role}>
-                                {renderUserRoles([role as UserRole])}
+                                {renderUserRoles([role])}
                                 <Field type="checkbox" name="userRoles" value={role} />
                             </CheckBoxLabel>
                         ))}

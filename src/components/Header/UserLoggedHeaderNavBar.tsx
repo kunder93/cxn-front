@@ -127,7 +127,7 @@ const UserLoggedHeaderNavBar = (): React.JSX.Element => {
                     <Dropdown.Item as={Link} to={ROUTES.MYPROFILE_ROUTE}>
                         Mi Perfil
                     </Dropdown.Item>
-                    <Dropdown.Item onClick={logoutHandler as unknown as (e: React.MouseEvent) => void}>Salir</Dropdown.Item>
+                    <Dropdown.Item onClick={logoutHandler}>Salir</Dropdown.Item>
                 </Dropdown.Menu>
             </Dropdown>
 

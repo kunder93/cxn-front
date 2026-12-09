@@ -81,9 +81,9 @@ const LoginForm = (): React.JSX.Element => {
     const [alertMessage, setAlertMessage] = useState('')
     const [showRecoverPasswordModal, setShowRecoverPasswordModal] = useState(false)
 
-    const closeAlert = () => setAlertMessage('')
-    const openRecoverModal = () => setShowRecoverPasswordModal(true)
-    const closeRecoverModal = () => setShowRecoverPasswordModal(false)
+    const closeAlert = () => { setAlertMessage(''); }
+    const openRecoverModal = () => { setShowRecoverPasswordModal(true); }
+    const closeRecoverModal = () => { setShowRecoverPasswordModal(false); }
 
     const handleSubmit = async (values: LoginFormValues, actions: FormikHelpers<LoginFormValues>) => {
         try {
