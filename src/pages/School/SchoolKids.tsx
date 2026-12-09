@@ -157,7 +157,7 @@ const accordionData: BenefitsAccordionProps = {
 
 function openPdfWindow() {
     // URL del PDF
-    const pdfUrl = '/ChessClass/KidsClass/CartelClases2425.pdf'
+    const pdfUrl = '/ChessClass/KidsClass/CartelClases26_27.pdf'
 
     // Abre una nueva ventana y carga el PDF
     window.open(pdfUrl, '_blank')
@@ -178,7 +178,7 @@ const SchoolKids = (): React.JSX.Element => {
                     <div className="d-flex align-items-center justify-content-center">
                         <Button style={{}} variant="success" onClick={openPdfWindow}>
                             {' '}
-                            <FiletypePdf size={40}></FiletypePdf>¡ Cartel de las clases 24-25 !
+                            <FiletypePdf size={40}></FiletypePdf>¡ Cartel de las clases 2026 / 27 !
                         </Button>
                     </div>
                 </MainContentHeader>
