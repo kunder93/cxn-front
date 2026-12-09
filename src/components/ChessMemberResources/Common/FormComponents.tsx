@@ -1,19 +1,19 @@
 import { DateWrapper, DropzoneContainer, ErrorContainer } from './FormStyles'
 import { Form as BootstrapForm } from 'react-bootstrap'
 import DatePicker from 'react-datepicker'
-import { ErrorMessage, Field, FormikErrors } from 'formik'
+import { ErrorMessage, Field } from 'formik'
 import Dropzone from 'react-dropzone'
 
-export interface GenericDateFieldProps<T> {
+export interface GenericDateFieldProps {
     publishDate: Date | null
 
-    setFieldValue: (field: string, value: Date | null, shouldValidate?: boolean) => Promise<FormikErrors<T> | undefined>
-    setFieldTouched: (field: string, isTouched?: boolean, shouldValidate?: boolean) => Promise<FormikErrors<T> | undefined>
+    setFieldValue: (field: string, value: Date | null, shouldValidate?: boolean) => Promise<unknown>
+    setFieldTouched: (field: string, isTouched?: boolean, shouldValidate?: boolean) => Promise<unknown>
 
     validateField: (field: string) => Promise<string | undefined> | Promise<void>
 }
 
-export function DateField<T>({ publishDate, setFieldValue, setFieldTouched, validateField }: Readonly<GenericDateFieldProps<T>>) {
+export function DateField({ publishDate, setFieldValue, setFieldTouched, validateField }: Readonly<GenericDateFieldProps>) {
     return (
         <DateWrapper>
             <BootstrapForm.Label htmlFor="publishDate">Fecha de publicación:</BootstrapForm.Label>
@@ -46,7 +46,6 @@ export function DateField<T>({ publishDate, setFieldValue, setFieldTouched, vali
         </DateWrapper>
     )
 }
-
 interface FormTextFieldProps {
     label: string
     name: string
@@ -84,7 +83,8 @@ export interface CoverImageDropzoneProps {
      * Formik’s setFieldValue function.
      * Use this to update the image file in your Formik state.
      */
-    setFieldValue: (field: string, value: File | null, shouldValidate?: boolean) => Promise<FormikErrors<Record<string, unknown>> | undefined> /**
+    setFieldValue: (field: string, value: File | null, shouldValidate?: boolean) => Promise<unknown>
+    /**
      * The preview URL for the image.
      * This is managed by the parent component.
      */
