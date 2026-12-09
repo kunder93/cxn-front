@@ -6,8 +6,10 @@ import Dropzone from 'react-dropzone'
 
 export interface GenericDateFieldProps<T> {
     publishDate: Date | null
-    setFieldValue: (field: string, value: Date | null, shouldValidate?: boolean) => Promise<void | FormikErrors<T>>
-    setFieldTouched: (field: string, isTouched?: boolean, shouldValidate?: boolean) => Promise<void | FormikErrors<T>>
+
+    setFieldValue: (field: string, value: Date | null, shouldValidate?: boolean) => Promise<FormikErrors<T> | undefined>
+    setFieldTouched: (field: string, isTouched?: boolean, shouldValidate?: boolean) => Promise<FormikErrors<T> | undefined>
+
     validateField: (field: string) => Promise<string | undefined> | Promise<void>
 }
 
@@ -82,8 +84,7 @@ export interface CoverImageDropzoneProps {
      * Formik’s setFieldValue function.
      * Use this to update the image file in your Formik state.
      */
-    setFieldValue: (field: string, value: File | null, shouldValidate?: boolean) => Promise<void | FormikErrors<unknown>>
-    /**
+    setFieldValue: (field: string, value: File | null, shouldValidate?: boolean) => Promise<FormikErrors<Record<string, unknown>> | undefined> /**
      * The preview URL for the image.
      * This is managed by the parent component.
      */
