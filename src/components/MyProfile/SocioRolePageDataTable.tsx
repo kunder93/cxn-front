@@ -10,7 +10,7 @@ import ChangePasswordModal from './ChangePassword/ChangePasswordModal'
 import Image from 'react-bootstrap/Image'
 import PersonalImageButtonChanger from './PersonalImageButtonChanger'
 import { useAppSelector } from '../../store/hooks'
-import { PersonBoundingBox } from 'react-bootstrap-icons'
+import { BsPersonBoundingBox } from 'react-icons/bs'
 import PaymentsManagerModal from './Payments/PaymentsManagerModal'
 
 const StyledContainer = styled(Container)`
@@ -205,7 +205,7 @@ const SocioRolePageDataTable = (): React.JSX.Element => {
                 <ProfileImageContainer>
                     {/* Show icon if there's no image, else show profile image */}
                     {isInitialProfileImage ? (
-                        <PersonBoundingBox size={150} /> // Custom size for icon
+                        <BsPersonBoundingBox size={150} /> // Custom size for icon
                     ) : (
                         <ProfileImage src={profileImageSrc} alt="Imagen de perfil" rounded />
                     )}

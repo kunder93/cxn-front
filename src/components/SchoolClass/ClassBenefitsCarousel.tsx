@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import Carousel from 'react-bootstrap/Carousel'
 import styled from 'styled-components'
-import { ChevronLeft, ChevronRight } from 'react-bootstrap-icons'
+import { BsChevronLeft, BsChevronRight } from 'react-icons/bs'
 import { IconOptions } from './CommonStyles'
 import { carouselBackgroundSlideColor } from '../Common/CommonStyles'
 
@@ -43,7 +43,7 @@ const IconButton = ({ direction, onClick }: IconButtonProps) => {
     const buttonTitle: string = direction === IconDirection.Right ? nextButtonTitle : previousButtonTitle
     return (
         <IconButtonStyle onClick={onClick} aria-label={buttonTitle} type="button">
-            {direction === IconDirection.Right ? <ChevronRight size={24} /> : <ChevronLeft size={24} />}
+            {direction === IconDirection.Right ? <BsChevronRight size={24} /> : <BsChevronLeft size={24} />}
         </IconButtonStyle>
     )
 }

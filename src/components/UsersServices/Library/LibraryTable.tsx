@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react'
 import { Column, useTable, useGlobalFilter, useSortBy, useRowSelect, CellProps, ColumnInstance } from 'react-table'
 import axios from 'axios'
-import { Trash3 } from 'react-bootstrap-icons'
+import { BsTrash3 } from 'react-icons/bs'
 import { Button, Table } from 'react-bootstrap'
 import { IBook } from '../../Types/Types'
 import { LIBRARY_URL } from '../../../resources/server_urls'
@@ -54,7 +54,7 @@ const LibraryTable: React.FC<LibraryTableProps> = ({ data: initialData }) => {
                             await handleDelete(row.original.isbn, row.index)
                         }}
                     >
-                        <Trash3 title="Borrar" />
+                        <BsTrash3 title="Borrar" />
                     </Button>
                 )
             }

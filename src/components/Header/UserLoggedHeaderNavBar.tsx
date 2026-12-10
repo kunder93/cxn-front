@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Dropdown, Nav } from 'react-bootstrap'
-import { PersonCircle } from 'react-bootstrap-icons'
+import { BsPersonCircle } from 'react-icons/bs'
 import { useAppDispatch, useAppSelector } from '../../store/hooks'
 import { removeJwt, removeUserProfile } from '../../store/slices/user'
 import { ROUTES } from '../../resources/routes-constants'
@@ -22,7 +22,7 @@ const UserProfileImage = styled(Image)`
         box-shadow: 0 0 0 8px #343b41;
     }
 `
-const UserProfileNotDefined = styled(PersonCircle)`
+const UserProfileNotDefined = styled(BsPersonCircle)`
     width: 50px;
     height: 50px;
     min-height: 50px;

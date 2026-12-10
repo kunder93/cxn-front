@@ -1,43 +1,38 @@
 FROM node:23.1-alpine3.20 AS base
 WORKDIR /app
 
-ARG NODE_ENV=production
-ENV NODE_ENV=$NODE_ENV
+ARG VITE_LICHESS_CLIENT_ID
+ENV VITE_LICHESS_CLIENT_ID=$VITE_LICHESS_CLIENT_ID
 
-# Copiar package.json y lock para cache
 COPY package.json package-lock.json ./
+RUN npm ci
 
-# Instalar dependencias según entorno
-RUN if [ "$NODE_ENV" = "production" ]; then \
-      npm ci --omit=dev; \
-    else \
-      npm ci; \
-    fi
-
-# Copiar código
 COPY . .
 
-# Si es producción, hacer build
-RUN if [ "$NODE_ENV" = "production" ]; then npm run build; fi
+# Build estático para local y producción
+FROM base AS build
+RUN npm run build
 
-# === Etapa final para producción ===
+# === Local con Nginx (sin SSL) ===
+FROM nginx:1.25.3-alpine AS local
+COPY ./nginx/local.conf /etc/nginx/conf.d/default.conf
+COPY --from=build /app/dist /usr/share/nginx/html
+EXPOSE 80
+CMD ["nginx", "-g", "daemon off;"]
+
+# === Producción con Nginx + SSL ===
 FROM nginx:1.25.3-alpine AS production
 COPY ./nginx/nginx.conf /etc/nginx/conf.d/default.conf
 COPY ./nginx/common.conf /etc/nginx/conf.d/common.conf
 COPY ./nginx/ssl_common.conf /etc/nginx/conf.d/ssl_common.conf
-COPY --from=base /app/build /usr/share/nginx/html
+COPY --from=build /app/dist /usr/share/nginx/html
 EXPOSE 80
 EXPOSE 443
 CMD ["nginx", "-g", "daemon off;"]
 
-# === Etapa final para desarrollo ===
-FROM node:23.1-alpine3.20 AS development
-WORKDIR /app
-COPY --from=base /app /app
+# === Desarrollo con hot reload (Vite) ===
+FROM base AS development
+ARG NODE_ENV=development
+ENV NODE_ENV=$NODE_ENV
 EXPOSE 3000
-CMD ["npm", "start"]
-
-# === Selección final de imagen según NODE_ENV ===
-FROM production AS final
-ARG NODE_ENV=production
-RUN echo "Selected build for NODE_ENV=$NODE_ENV"
+CMD ["npm", "start", "--", "--host", "0.0.0.0", "--port", "3000"]

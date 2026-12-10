@@ -33,3 +33,4 @@ yarn-error.log\*
 # Ignore environment variable files
 .env.development
 .env.production
+dist/

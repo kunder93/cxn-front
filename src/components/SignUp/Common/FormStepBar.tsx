@@ -2,10 +2,7 @@ import React from 'react'
 import { Container, ProgressBar } from 'react-bootstrap'
 import { FormSteps } from '../SignUpFormTypes'
 import { ProgressBarIconsContainer } from '../SignUpFormStyles'
-import { Icon1Circle, Icon1CircleFill, Icon2Circle, Icon2CircleFill, Icon3Circle, Icon3CircleFill, Icon4Circle, Icon4CircleFill } from 'react-bootstrap-icons'
-
-const orderedSteps = [FormSteps.FirstStep, FormSteps.SecondStep, FormSteps.ThirdStep, FormSteps.FourthStep]
-
+import { Bs1Circle, Bs1CircleFill, Bs2Circle, Bs2CircleFill, Bs3Circle, Bs3CircleFill, Bs4Circle, Bs4CircleFill } from 'react-icons/bs'
 const FormStepBar: React.FC<{ step: FormSteps }> = ({ step }) => {
     const stepProgress = {
         [FormSteps.FirstStep]: 10,
@@ -17,17 +14,17 @@ const FormStepBar: React.FC<{ step: FormSteps }> = ({ step }) => {
     const iconStyles = { width: '30px', height: '30px' }
 
     const icons = [
-        { id: 1, regular: <Icon1Circle style={iconStyles} />, filled: <Icon1CircleFill style={iconStyles} /> },
-        { id: 2, regular: <Icon2Circle style={iconStyles} />, filled: <Icon2CircleFill style={iconStyles} /> },
-        { id: 3, regular: <Icon3Circle style={iconStyles} />, filled: <Icon3CircleFill style={iconStyles} /> },
-        { id: 4, regular: <Icon4Circle style={iconStyles} />, filled: <Icon4CircleFill style={iconStyles} /> }
+        { id: 1, regular: <Bs1Circle style={iconStyles} />, filled: <Bs1CircleFill style={iconStyles} /> },
+        { id: 2, regular: <Bs2Circle style={iconStyles} />, filled: <Bs2CircleFill style={iconStyles} /> },
+        { id: 3, regular: <Bs3Circle style={iconStyles} />, filled: <Bs3CircleFill style={iconStyles} /> },
+        { id: 4, regular: <Bs4Circle style={iconStyles} />, filled: <Bs4CircleFill style={iconStyles} /> }
     ]
 
     return (
         <Container>
             <ProgressBarIconsContainer>
                 {icons.map((icon, index) => (
-                    <React.Fragment key={icon.id}>{step === orderedSteps[index] ? icon.filled : icon.regular}</React.Fragment>
+                    <React.Fragment key={icon.id}>{step === ((index + 1) as FormSteps) ? icon.filled : icon.regular}</React.Fragment>
                 ))}
             </ProgressBarIconsContainer>
             <ProgressBar

@@ -1,7 +1,6 @@
 {
   "compilerOptions": {
     "target": "es2022",
-    "typeRoots": [],
     "lib": [
       "dom",
       "dom.iterable",
@@ -9,28 +8,28 @@
     ],
     "allowJs": true,
     "skipLibCheck": true,
-    "esModuleInterop": true, 
+    "esModuleInterop": true,
     "allowSyntheticDefaultImports": true,
-    "strictPropertyInitialization": true, 
+    "strictPropertyInitialization": true,
     "noImplicitOverride": true,
     "strict": true,
     "incremental": true,
     "forceConsistentCasingInFileNames": true,
     "noFallthroughCasesInSwitch": true,
     "module": "es2022",
-    "moduleResolution": "node",
+    "moduleResolution": "bundler",
     "resolveJsonModule": true,
     "isolatedModules": true,
     "noEmit": true,
-    "noImplicitThis": true, 
-    "noUnusedLocals": true, 
+    "noImplicitThis": true,
+    "noUnusedLocals": true,
     "noUnusedParameters": true,
-    "noImplicitReturns" : true, 
-    "noImplicitAny" : true,
-    "strictNullChecks" : true,
+    "noImplicitReturns": true,
+    "noImplicitAny": true,
+    "strictNullChecks": true,
     "baseUrl": "src",
     "paths": {
-    "*": ["*"]
+      "*": ["*"]
     },
     "jsx": "react-jsx"
   },

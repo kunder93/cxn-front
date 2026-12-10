@@ -1,5 +1,5 @@
 import { Alert } from 'react-bootstrap'
-import { ExclamationTriangle } from 'react-bootstrap-icons'
+import { BsExclamationTriangle } from 'react-icons/bs'
 import styled from 'styled-components'
 
 export const ProgressBarIconsContainer = styled.div`
@@ -18,7 +18,7 @@ export const ErrorAlert = styled(Alert)`
     border: 1px solid palevioletred;
     border-radius: 10px;
 `
-export const ErrorTriangle = styled(ExclamationTriangle)`
+export const ErrorTriangle = styled(BsExclamationTriangle)`
     height: 10%;
     width: 10%;
 `

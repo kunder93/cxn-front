@@ -9,7 +9,7 @@ import { isLichessProfileEmpty, LichessProfileResponse } from './lichess'
 import axios from 'axios'
 
 const LICHESS_OAUTH_ENDPOINT = 'https://lichess.org/oauth'
-const CLIENT_ID = process.env.REACT_APP_LICHESS_CLIENT_ID ?? 'xadreznaron.es' // Use environment variable for client ID
+const CLIENT_ID = import.meta.env.VITE_LICHESS_CLIENT_ID ?? 'xadreznaron.es' // Use environment variable for client ID
 
 export enum Scopes {
     /** Read your preferences */

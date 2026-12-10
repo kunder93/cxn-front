@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState, useCallback } from 'react'
 import { Column, useTable, useSortBy, useGlobalFilter, useRowSelect, CellProps } from 'react-table'
 import { Button, Table, Spinner, OverlayTrigger, Tooltip } from 'react-bootstrap'
-import { Trash3, Eye, EyeSlash, QuestionCircle } from 'react-bootstrap-icons'
+import { BsTrash3, BsEye, BsEyeSlash, BsQuestionCircle } from 'react-icons/bs'
 import axios from 'axios'
 import { format } from 'date-fns'
 import { IChessQuestion, IChessQuestionsList } from '../../utility/CustomAxios'
@@ -136,7 +136,7 @@ const ChessQuestionsTable = ({ data: initialData }: ChessQuestionsTableProps): R
                     <>
                         Visto
                         <OverlayTrigger overlay={<Tooltip id="tooltip">Verde = visto | Rojo / Tachado = no visto</Tooltip>} placement="top">
-                            <QuestionCircle size={20} color="gray" style={{ marginLeft: '5px', cursor: 'pointer' }} />
+                            <BsQuestionCircle size={20} color="gray" style={{ marginLeft: '5px', cursor: 'pointer' }} />
                         </OverlayTrigger>
                     </>
                 ),
@@ -148,9 +148,9 @@ const ChessQuestionsTable = ({ data: initialData }: ChessQuestionsTableProps): R
                     if (isLoading) {
                         buttonContent = <Spinner animation="border" size="sm" />
                     } else if (row.original.seen) {
-                        buttonContent = <Eye color="green" size={30} title="Visto" />
+                        buttonContent = <BsEye color="green" size={30} title="Visto" />
                     } else {
-                        buttonContent = <EyeSlash color="red" size={30} title="No visto" />
+                        buttonContent = <BsEyeSlash color="red" size={30} title="No visto" />
                     }
 
                     return (
@@ -183,7 +183,7 @@ const ChessQuestionsTable = ({ data: initialData }: ChessQuestionsTableProps): R
                             }}
                             disabled={deletingRows.includes(row.original.id)}
                         >
-                            {deletingRows.includes(row.original.id) ? <Spinner animation="border" size="sm" /> : <Trash3 size={30} title="Borrar" />}
+                            {deletingRows.includes(row.original.id) ? <Spinner animation="border" size="sm" /> : <BsTrash3 size={30} title="Borrar" />}
                         </Button>
                     </div>
                 )
