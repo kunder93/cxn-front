@@ -55,7 +55,7 @@ const freeAticivitiesCardsData: HomePageCardProps[] = [
             {
                 buttonText: 'Solicita 1 mes de prueba',
                 buttonAction: ButtonOptions.MODAL,
-                component: <MoreInfoForm initialTopic={'PRUEBA CLASES PARA NIÑOS'} formTitle={'CLASES PARA ADULTOS'} category={'CLASES ADULTOS'}></MoreInfoForm>
+                component: <MoreInfoForm initialTopic={'PRUEBA CLASES ADULTOS'} formTitle={'CLASES PARA ADULTOS'} category={'CLASES ADULTOS'}></MoreInfoForm>
             }
         ],
         modalAriaLabel: 'Clases adultos'
