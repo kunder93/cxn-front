@@ -1,7 +1,7 @@
 import React from 'react'
 import styled from 'styled-components'
 import { Button } from 'react-bootstrap'
-import { InfoCircle } from 'react-bootstrap-icons'
+import { BsInfoCircle } from 'react-icons/bs'
 import { useNavigate } from 'react-router-dom'
 import { ROUTES } from '../../resources/routes-constants'
 import { MainContentHeader } from '../../components/SchoolClass/CommonStyles'
@@ -146,7 +146,7 @@ const SchoolPage = (): React.JSX.Element => {
                         {articlesData[0].title}
                         {articlesData[0].paragraph}
                         <Button variant="info" onClick={() => void handleNavigation(ROUTES.SCHOOL_CHILDS)} aria-label="Información clases infantiles">
-                            <InfoCircle color="black" size={infoCircleIconSize} />
+                            <BsInfoCircle color="black" size={infoCircleIconSize} />
                         </Button>
                     </ContentText>
                 </MainContentArticle>
@@ -155,7 +155,7 @@ const SchoolPage = (): React.JSX.Element => {
                         {articlesData[1].title}
                         {articlesData[1].paragraph}
                         <Button variant="info" onClick={() => void handleNavigation(ROUTES.SCHOOL_OLDS)} aria-label="Información clases adultos">
-                            <InfoCircle color="black" size={infoCircleIconSize} />
+                            <BsInfoCircle color="black" size={infoCircleIconSize} />
                         </Button>
                     </ContentText>
                     <ImageFrame src={articlesData[1].imageSrc} alt={articlesData[1].imageAlt} />
@@ -166,7 +166,7 @@ const SchoolPage = (): React.JSX.Element => {
                         {articlesData[2].title}
                         {articlesData[2].paragraph}
                         <Button variant="info" onClick={() => void handleNavigation(ROUTES.SCHOOL_ONLINE)} aria-label="Información clases online">
-                            <InfoCircle color="black" size={infoCircleIconSize} />
+                            <BsInfoCircle color="black" size={infoCircleIconSize} />
                         </Button>
                     </ContentText>
                 </MainContentArticle>

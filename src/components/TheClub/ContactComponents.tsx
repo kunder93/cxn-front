@@ -1,4 +1,4 @@
-import { Building, EnvelopeAt, Facebook, Telephone, Whatsapp } from 'react-bootstrap-icons'
+import { BsBuilding, BsEnvelopeAt, BsFacebook, BsTelephone, BsWhatsapp } from 'react-icons/bs'
 import styled from 'styled-components'
 import ContactForm from '../ContactForm'
 import ListGroup from 'react-bootstrap/ListGroup'
@@ -52,8 +52,8 @@ const ContactContainer = (): React.JSX.Element => {
             <ContactListContainer>
                 <CellContainer>
                     <li>
-                        <Telephone></Telephone>
-                        Por teléfono / <Whatsapp></Whatsapp> whatsapp:
+                        <BsTelephone></BsTelephone>
+                        Por teléfono / <BsWhatsapp></BsWhatsapp> whatsapp:
                     </li>
                 </CellContainer>
                 <CellContainer>
@@ -63,7 +63,7 @@ const ContactContainer = (): React.JSX.Element => {
                 </CellContainer>
                 <CellContainer>
                     <li>
-                        <EnvelopeAt></EnvelopeAt> Por correo electrónico:
+                        <BsEnvelopeAt></BsEnvelopeAt> Por correo electrónico:
                     </li>
                 </CellContainer>
                 <CellContainer>
@@ -73,7 +73,7 @@ const ContactContainer = (): React.JSX.Element => {
                 </CellContainer>
                 <CellContainer>
                     <li>
-                        <Building></Building> En nuestras oficinas:
+                        <BsBuilding></BsBuilding> En nuestras oficinas:
                     </li>
                 </CellContainer>
                 <CellContainer>
@@ -82,7 +82,7 @@ const ContactContainer = (): React.JSX.Element => {
                 </CellContainer>
                 <CellContainer>
                     <li>
-                        <Facebook></Facebook>
+                        <BsFacebook></BsFacebook>
                         <a href="https://www.facebook.com/XadrezNaron/">Facebook CXN</a>
                     </li>
                 </CellContainer>
