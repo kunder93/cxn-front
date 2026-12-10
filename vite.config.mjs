@@ -21,12 +21,21 @@ export default defineConfig({
             ...srcAliases
         }
     },
+    css: {
+        preprocessorOptions: {
+            scss: {
+                quietDeps: true,
+                silenceDeprecations: ['import', 'if-function', 'global-builtin', 'color-functions']
+            }
+        }
+    },
     server: {
         port: 3000,
         host: true
     },
     build: {
         outDir: 'dist',
-        sourcemap: false
+        sourcemap: false,
+        chunkSizeWarningLimit: 1500
     }
 })
