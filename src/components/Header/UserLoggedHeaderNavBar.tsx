@@ -60,26 +60,54 @@ const FloatingWindow = styled.div`
         }
     }
 `
-
 const StyledNav = styled(Nav)`
     padding-right: 2em;
+    gap: 0.75rem;
 
-    a {
-        font-size: 160%;
+    > .dropdown > .nav-link {
+        font-size: 150%;
+        white-space: normal;
+        line-height: 1.2;
     }
+
+    .dropdown-menu .dropdown-item {
+        font-size: 150%;
+    }
+
     @media (max-width: 768px) {
-        gap: 0px;
+        gap: 0.75rem;
         border-top: 2px solid grey;
         margin-top: 0.5em;
         padding-top: 0.5em;
-        margin-right: 4em;
+        margin-right: 1em;
+        flex-direction: row !important;
+        align-items: flex-start !important;
+
+        > .dropdown {
+            margin-bottom: 0.5rem;
+        }
+
+        > .dropdown:not(.show) {
+            margin-bottom: 1.25rem;
+        }
+
+        .dropdown-menu {
+            margin-bottom: 0.5rem;
+            border: none;
+            box-shadow: none;
+        }
+
+        .dropdown-menu .dropdown-item {
+            font-size: 135%;
+            padding-left: 0.25rem;
+            padding-right: 0.25rem;
+        }
     }
 `
-
 const ProfileImageContainer = styled.div`
-    padding-right: 0.5em;
+    padding-right: 0.25em;
+    flex-shrink: 0;
 `
-
 const UserLoggedHeaderNavBar = (): React.JSX.Element => {
     const [imagePopOver, setImagePopOver] = useState(false)
     const dispatch = useAppDispatch()

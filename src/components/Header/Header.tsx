@@ -30,8 +30,21 @@ const StyledNavbar = styled(Navbar)`
     .navbar-toggler {
         margin-right: 1em;
     }
-`
 
+    @media (max-width: 768px) {
+        .dropdown-menu {
+            border: none;
+            box-shadow: none;
+            border-radius: 0;
+            /* Compensa el padding izquierdo del collapse para llegar al borde sin mover los ítems */
+            margin-left: -2em;
+            margin-right: -1em;
+            padding-left: 2em;
+            padding-right: 1em;
+            width: calc(100% + 3em);
+        }
+    }
+`
 const NavbarBrandStyled = styled(Navbar.Brand)`
     padding-bottom: 0.5em;
     margin-left: 1em;
