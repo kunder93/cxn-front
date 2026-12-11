@@ -73,6 +73,7 @@ const StyledNav = styled(Nav)`
         margin-top: 0.5em;
         padding-top: 0.5em;
         margin-right: 4em;
+        flex-direction: row;
     }
 `
 
