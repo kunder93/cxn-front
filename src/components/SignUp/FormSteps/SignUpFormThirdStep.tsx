@@ -38,7 +38,12 @@ const isThirdStepNextButtonDisabled = ({ errors }: FormikProps<SignUpFormValues>
  * @returns {React.JSX.Element} - The rendered component.
  */
 const SignUpFormThirdStep = ({ formikProps, previousStepFunction, nextStepFunction }: SignUpFormStepProps) => {
-    const [selectedCountryNumber, setSelectedCountry] = useState<number | undefined>()
+    const initialCountry =
+        typeof formikProps.values.countryNumericCode === 'number' && formikProps.values.countryNumericCode > 0
+            ? formikProps.values.countryNumericCode
+            : undefined
+
+    const [selectedCountryNumber, setSelectedCountry] = useState<number | undefined>(initialCountry)
     const countriesList = useAxiosGetCountriesList()
     const { subCountriesList, loading: subCountriesLoading, error: subCountriesError } = useSubCountries(selectedCountryNumber)
     const isNextButtonDisabled = useMemo(() => isThirdStepNextButtonDisabled(formikProps), [formikProps])
@@ -64,7 +69,8 @@ const SignUpFormThirdStep = ({ formikProps, previousStepFunction, nextStepFuncti
         (event: React.ChangeEvent<HTMLSelectElement>) => {
             const selectedCountry = Number(event.target.value)
             void formikProps.setFieldValue('countryNumericCode', selectedCountry)
-            setSelectedCountry(selectedCountry)
+            void formikProps.setFieldValue('countrySubdivisionName', '')
+            setSelectedCountry(selectedCountry > 0 ? selectedCountry : undefined)
         },
         [formikProps]
     )
