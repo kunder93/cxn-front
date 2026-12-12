@@ -13,19 +13,19 @@ const useFormSubmit = () => {
 
     const handleSubmit = async (values: SignUpFormValues, actions: FormikHelpers<SignUpFormValues>) => {
         const userData: UserFormData = {
-            email: values.email,
+            email: values.email.trim(),
             password: values.password,
-            dni: values.dni,
-            name: values.name,
-            firstSurname: values.firstSurname,
-            secondSurname: values.secondSurname,
+            dni: values.dni.trim().toUpperCase(),
+            name: values.name.trim(),
+            firstSurname: values.firstSurname.trim(),
+            secondSurname: values.secondSurname.trim(),
             gender: values.gender,
             birthDate: values.birthDate,
-            postalCode: values.postalCode,
-            apartmentNumber: values.apartmentNumber,
-            building: values.building,
-            street: values.street,
-            city: values.city,
+            postalCode: values.postalCode.trim(),
+            apartmentNumber: values.apartmentNumber.trim(),
+            building: values.building.trim(),
+            street: values.street.trim(),
+            city: values.city.trim(),
             countryNumericCode: values.countryNumericCode,
             countrySubdivisionName: values.countrySubdivisionName
         }
