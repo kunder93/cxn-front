@@ -134,7 +134,7 @@ const AddMemberToTeamForm: React.FC<AddMemberToTeamFormProps> = (props) => {
                             onChange={formik.handleChange}
                             onBlur={formik.handleBlur}
                             isInvalid={formik.touched.userEmail && !!formik.errors.userEmail}
-                            disabled={!loadedUsers || !!loadUsersError}
+                            disabled={!loadedUsers || loadUsersError}
                         >
                             {(() => {
                                 if (loadUsersError) {

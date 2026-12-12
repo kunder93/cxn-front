@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { People } from 'react-bootstrap-icons'
+import { BsPeople } from 'react-icons/bs'
 import { PageContainer, Title, StyledAccordion, StyledAccordionItem, StyledAccordionHeader, StyledAccordionBody } from './CommonStyles'
 import { ProfileSection } from './SideBar'
 import { ProfileMenuSection, RolePageProps } from './types'
@@ -25,7 +25,7 @@ import NavigationButton from './CommonComponents/NavigationButton'
 const sections: ProfileMenuSection[] = [
     {
         key: '0',
-        icon: <People size="3rem" />,
+        icon: <BsPeople size="3rem" />,
         title: 'Gestión de socios',
         buttons: [
             {

@@ -1,7 +1,7 @@
 import React, { Dispatch, SetStateAction, useRef, useState } from 'react'
 import { Formik, Form, FormikState, FormikErrors, FormikTouched } from 'formik'
 import { Form as BootstrapForm, Spinner } from 'react-bootstrap'
-import { ToggleOff, ToggleOn } from 'react-bootstrap-icons'
+import { BsToggleOff, BsToggleOn } from 'react-icons/bs'
 import { FederateStateResponse } from '../Hooks/getFederateState'
 import { federateRequestValidationSchema } from '../federateValidations'
 import { useNotificationContext } from '../../../Common/NotificationContext'
@@ -135,7 +135,7 @@ const FederateRequestForm: React.FC<FederateRequestFormProps> = ({ setFederateSt
                                     onClick={() => void setFieldValue('autoRenewal', !values.autoRenewal)}
                                     style={{ cursor: 'pointer', display: 'inline-flex', alignItems: 'center' }}
                                 >
-                                    {values.autoRenewal ? <ToggleOn size={30} /> : <ToggleOff size={30} />}
+                                    {values.autoRenewal ? <BsToggleOn size={30} /> : <BsToggleOff size={30} />}
                                     <span className="ms-2">{values.autoRenewal ? 'Activado' : 'Desactivado'}</span>
                                 </div>
                             </BootstrapForm.Group>

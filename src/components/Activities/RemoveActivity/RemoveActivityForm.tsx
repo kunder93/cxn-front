@@ -15,8 +15,8 @@ import styled from 'styled-components'
  *
  * @param isBlurred - Indica si se debe aplicar el difuminado.
  */
-const ContentWrapper = styled.div<{ isBlurred: boolean }>`
-    filter: ${({ isBlurred }) => (isBlurred ? 'blur(4px)' : 'none')};
+const ContentWrapper = styled.div<{ $isBlurred: boolean }>`
+    filter: ${({ $isBlurred }) => ($isBlurred ? 'blur(4px)' : 'none')};
     transition: filter 0.3s ease-in-out;
 `
 
@@ -110,7 +110,7 @@ const RemoveActivityForm: React.FC<IRemoveActivityFormProps> = ({ activitiesList
                 )}
             </Formik>
 
-            <ContentWrapper isBlurred={showModal}>
+            <ContentWrapper $isBlurred={showModal}>
                 <Modal
                     show={showModal}
                     onHide={() => {

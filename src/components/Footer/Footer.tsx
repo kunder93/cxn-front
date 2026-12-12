@@ -1,11 +1,11 @@
 import React from 'react'
-import { Facebook, Instagram, Twitter } from 'react-bootstrap-icons'
+import { BsFacebook, BsInstagram, BsTwitter } from 'react-icons/bs'
 import { Container } from 'react-bootstrap'
 import styled from 'styled-components'
-import { ReactComponent as DeputacionLogo } from '../../images/DepCor_horiz.svg'
-import { ReactComponent as EscudoNaronLogo } from '../../images/NaronConcelloLogo.svg'
-import { ReactComponent as DeporteGalegoLogo } from '../../images/deporte-galego.svg'
-import { ReactComponent as LogoXunta } from '../../images/logo_xunta.svg'
+import DeputacionLogo from '../../images/DepCor_horiz.svg?react'
+import EscudoNaronLogo from '../../images/NaronConcelloLogo.svg?react'
+import DeporteGalegoLogo from '../../images/deporte-galego.svg?react'
+import LogoXunta from '../../images/logo_xunta.svg?react'
 import { Link } from 'react-router-dom'
 import { ROUTES } from '../../resources/routes-constants'
 
@@ -152,17 +152,17 @@ const logos = [
 
 const socialLinks = [
     {
-        Component: Facebook,
+        Component: BsFacebook,
         href: 'https://www.facebook.com/XadrezNaron/',
         ariaLabel: 'Ver facebook circulo xadrez naron.'
     },
     {
-        Component: Instagram,
+        Component: BsInstagram,
         href: 'https://instagram.com/XadrezNaron',
         ariaLabel: 'Ver instagram circulo xadrez naron.'
     },
     {
-        Component: Twitter,
+        Component: BsTwitter,
         href: 'https://twitter.com/XadrezNaron',
         ariaLabel: 'Ver twitter circulo xadrez naron.'
     }

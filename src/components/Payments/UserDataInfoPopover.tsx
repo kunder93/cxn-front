@@ -121,7 +121,9 @@ export const UserDataInfoPopover = memo(({ userDni }: UserDataInfoPopoverProps) 
             <StyledIconButton
                 aria-label={`Ver información del usuario con DNI ${userDni}`}
                 title={`Ver información del usuario con DNI ${userDni}`}
-                ref={refs.setReference}
+                ref={(node) => {
+                    refs.setReference(node)
+                }}
                 {...getReferenceProps()}
             >
                 <StyledBsInfoSquareFill />
@@ -130,7 +132,9 @@ export const UserDataInfoPopover = memo(({ userDni }: UserDataInfoPopoverProps) 
             {isOpen && (
                 <FloatingFocusManager context={context} modal={false}>
                     <StyledHelpMessageContainer
-                        ref={refs.setFloating}
+                        ref={(node) => {
+                            refs.setFloating(node)
+                        }}
                         style={floatingStyles}
                         aria-labelledby={headingId}
                         {...getFloatingProps()}

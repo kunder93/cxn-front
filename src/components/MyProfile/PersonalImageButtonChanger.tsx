@@ -129,7 +129,7 @@ const PersonalImageButtonChanger = (): React.JSX.Element => {
             axios
                 .patch<UserProfileImage>(
                     UPDATE_PROFILE_IMAGE_URL,
-                    { profileImageUrl: selectedImage.toString() },
+                    { profileImageUrl: selectedImage },
                     {
                         headers: {
                             'Content-Type': 'application/json',

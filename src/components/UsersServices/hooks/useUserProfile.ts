@@ -19,7 +19,6 @@ const useUserProfile = () => {
                         headers: {
                             Authorization: `Bearer ${userJwt}`,
                             'Content-Type': 'application/json',
-                            'Access-Control-Allow-Origin': '*'
                         }
                     })
                     const profile = response.data

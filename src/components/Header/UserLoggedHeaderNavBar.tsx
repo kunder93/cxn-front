@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Dropdown, Nav } from 'react-bootstrap'
-import { PersonCircle } from 'react-bootstrap-icons'
+import { BsPersonCircle } from 'react-icons/bs'
 import { useAppDispatch, useAppSelector } from '../../store/hooks'
 import { removeJwt, removeUserProfile } from '../../store/slices/user'
 import { ROUTES } from '../../resources/routes-constants'
@@ -22,7 +22,7 @@ const UserProfileImage = styled(Image)`
         box-shadow: 0 0 0 8px #343b41;
     }
 `
-const UserProfileNotDefined = styled(PersonCircle)`
+const UserProfileNotDefined = styled(BsPersonCircle)`
     width: 50px;
     height: 50px;
     min-height: 50px;
@@ -60,26 +60,54 @@ const FloatingWindow = styled.div`
         }
     }
 `
-
 const StyledNav = styled(Nav)`
     padding-right: 2em;
+    gap: 0.75rem;
 
-    a {
-        font-size: 160%;
+    > .dropdown > .nav-link {
+        font-size: 150%;
+        white-space: normal;
+        line-height: 1.2;
     }
+
+    .dropdown-menu .dropdown-item {
+        font-size: 150%;
+    }
+
     @media (max-width: 768px) {
-        gap: 0px;
+        gap: 0.75rem;
         border-top: 2px solid grey;
         margin-top: 0.5em;
         padding-top: 0.5em;
-        margin-right: 4em;
+        margin-right: 1em;
+        flex-direction: row !important;
+        align-items: flex-start !important;
+
+        > .dropdown {
+            margin-bottom: 0.5rem;
+        }
+
+        > .dropdown:not(.show) {
+            margin-bottom: 1.25rem;
+        }
+
+        .dropdown-menu {
+            margin-bottom: 0.5rem;
+            border: none;
+            box-shadow: none;
+        }
+
+        .dropdown-menu .dropdown-item {
+            font-size: 135%;
+            padding-left: 0.25rem;
+            padding-right: 0.25rem;
+        }
     }
 `
-
 const ProfileImageContainer = styled.div`
-    padding-right: 0.5em;
+    padding-right: 0.25em;
+    flex-shrink: 0;
 `
-
 const UserLoggedHeaderNavBar = (): React.JSX.Element => {
     const [imagePopOver, setImagePopOver] = useState(false)
     const dispatch = useAppDispatch()
@@ -127,7 +155,13 @@ const UserLoggedHeaderNavBar = (): React.JSX.Element => {
                     <Dropdown.Item as={Link} to={ROUTES.MYPROFILE_ROUTE}>
                         Mi Perfil
                     </Dropdown.Item>
-                    <Dropdown.Item onClick={logoutHandler as unknown as (e: React.MouseEvent) => void}>Salir</Dropdown.Item>
+                    <Dropdown.Item
+                        onClick={() => {
+                            void logoutHandler()
+                        }}
+                    >
+                        Salir
+                    </Dropdown.Item>
                 </Dropdown.Menu>
             </Dropdown>
 

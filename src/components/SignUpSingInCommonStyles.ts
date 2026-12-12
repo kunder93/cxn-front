@@ -1,5 +1,5 @@
 import { Alert, Container, Row } from 'react-bootstrap'
-import { ExclamationTriangle } from 'react-bootstrap-icons'
+import { BsExclamationTriangle } from 'react-icons/bs'
 import styled from 'styled-components'
 
 export const MainContainer = styled(Container)`
@@ -53,7 +53,7 @@ export const ErrorAlert = styled(Alert)`
     border-radius: 10px;
 `
 
-export const ErrorTriangle = styled(ExclamationTriangle)`
+export const ErrorTriangle = styled(BsExclamationTriangle)`
     height: 10%;
     width: 10%;
 `
