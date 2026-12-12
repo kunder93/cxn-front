@@ -25,16 +25,16 @@ export const SignUpFormValidationSchema: Yup.ObjectSchema<SignUpFormValues> = Yu
         .required('Se requiere volver a escribir la contraseña.'),
     //Second step fields
     dni: Yup.string()
+        .transform((value: string | undefined) => (typeof value === 'string' ? value.trim().toUpperCase() : value))
         .required('El DNI es necesario')
-        .matches(/^\d{8}[A-Za-z]$/, 'DNI formato no válido.')
+        .matches(/^\d{8}[A-Z]$/, 'DNI formato no válido.')
         .test('valid-dni', 'La letra del DNI no es válida para este número.', (value) => {
             if (!value) return false
             const dniNumber = parseInt(value.slice(0, -1), 10)
-            const dniLetter = value.slice(-1).toUpperCase()
-            const letterIndex = 'TRWAGMYFPDXBNJZSQVHLCKE'.indexOf(dniLetter)
+            const dniLetter = value.slice(-1)
             const calculatedLetter = 'TRWAGMYFPDXBNJZSQVHLCKE'[dniNumber % 23]
 
-            return letterIndex === dniNumber % 23 && dniLetter === calculatedLetter
+            return dniLetter === calculatedLetter
         }),
     name: Yup.string()
         .required('Se requiere un nombre.')

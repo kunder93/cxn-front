@@ -1,7 +1,7 @@
 import React, { useMemo, useState, useCallback } from 'react'
 import { Column, useTable, useSortBy, useGlobalFilter, useRowSelect, Row } from 'react-table'
 import { Button, Table } from 'react-bootstrap'
-import { Gear, InfoCircle, PersonGear } from 'react-bootstrap-icons'
+import { BsGear, BsInfoCircle, BsPersonGear } from 'react-icons/bs'
 import ChangeKindMemberModal from './ChangeKindMember/ChangeKindMemberModal'
 import ChangeMemberRolesModal from './ChangeMemberRole/ChangeMemberRolesModal'
 import { KindMember, UserProfile, UserRole } from 'store/types/userTypes'
@@ -65,7 +65,7 @@ const ActionButtons: React.FC<{
                 onInfoClick(row)
             }}
         >
-            <InfoCircle aria-label="Datos completos" title="Información" />
+            <BsInfoCircle aria-label="Datos completos" title="Información" />
         </Button>
         <Button
             variant="info"
@@ -73,7 +73,7 @@ const ActionButtons: React.FC<{
                 onEditKindClick(row)
             }}
         >
-            <PersonGear aria-label="Modificar el estado del socio" title="Editar estado" />
+            <BsPersonGear aria-label="Modificar el estado del socio" title="Editar estado" />
         </Button>
         <Button
             variant="info"
@@ -81,7 +81,7 @@ const ActionButtons: React.FC<{
                 onEditRoleClick(row)
             }}
         >
-            <Gear aria-label="Modificar rol del socio" title="Editar roles" />
+            <BsGear aria-label="Modificar rol del socio" title="Editar roles" />
         </Button>
         <Button
             variant="danger"

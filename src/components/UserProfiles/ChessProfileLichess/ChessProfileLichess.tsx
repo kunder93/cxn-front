@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { Accordion } from 'react-bootstrap'
-import { Trophy } from 'react-bootstrap-icons'
+import { BsTrophy } from 'react-icons/bs'
 import styled, { keyframes, css } from 'styled-components'
 import LichessPlayersTable from './LichessPlayersTable'
 import { emptyLichessProfile, isLichessProfileEmpty, LichessProfileResponse } from './lichess'
@@ -157,7 +157,7 @@ const ChessProfileLichess: React.FC = () => {
                 <Accordion.Item eventKey="1" key={1}>
                     <Accordion.Header>
                         <strong>
-                            <Trophy size={40} /> ELO Xadrez Narón Lichess
+                            <BsTrophy size={40} /> ELO Xadrez Narón Lichess
                         </strong>
                     </Accordion.Header>
                     <StyledAccordionBody>

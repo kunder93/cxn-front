@@ -173,7 +173,12 @@ const AddActivityModalForm: React.FC<AddActivityModalFormProps> = (props: AddAct
                                         >
                                             {({ getRootProps, getInputProps }) => (
                                                 <>
-                                                    <Field name="imageFile" style={{ display: 'none' }}></Field>
+                                                    <Field
+                                                        name="imageFile"
+                                                        value={values.imageFile ? values.imageFile.name : ''}
+                                                        onChange={() => {}}
+                                                        style={{ display: 'none' }}
+                                                    ></Field>
 
                                                     <div {...getRootProps()} aria-label="Zona de carga de imagen de actividad">
                                                         <input {...getInputProps()} id="imageFile" aria-label="Cargar imagen de actividad" />

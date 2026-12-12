@@ -10,7 +10,7 @@ export enum FormSteps {
 export interface SignUpFormStepProps {
     formikProps: FormikProps<SignUpFormValues>
     previousStepFunction: () => void
-    nextStepFunction: () => void
+    nextStepFunction?: () => void
 }
 
 export interface UserFormData {

@@ -16,6 +16,13 @@ export enum KindMember {
     SOCIO_FAMILIAR = 'SOCIO_FAMILIAR'
 }
 
+export const kindMemberByValue: Record<string, KindMember> = {
+    [KindMember.SOCIO_NUMERO]: KindMember.SOCIO_NUMERO,
+    [KindMember.SOCIO_ASPIRANTE]: KindMember.SOCIO_ASPIRANTE,
+    [KindMember.SOCIO_HONORARIO]: KindMember.SOCIO_HONORARIO,
+    [KindMember.SOCIO_FAMILIAR]: KindMember.SOCIO_FAMILIAR
+}
+
 export interface UserData {
     dni: string
     email: string

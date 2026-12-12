@@ -6,7 +6,6 @@ import { setProfileImage } from '../../../store/slices/user'
 import { useAppSelector } from '../../../store/hooks'
 import { OBTAIN_PROFILE_IMAGE_URL } from '../../../resources/server_urls'
 
-// Hook para obtener la imagen de perfil
 export const useFetchProfileImage = () => {
     const dispatch = useDispatch()
     const [loading, setLoading] = useState<boolean>(false)
@@ -14,12 +13,17 @@ export const useFetchProfileImage = () => {
     const userJwt = useAppSelector<string | null>((state) => state.users.jwt)
 
     useEffect(() => {
+        if (!userJwt) {
+            return
+        }
+
         const fetchProfileImage = async () => {
             setLoading(true)
+            setError(null)
             try {
                 const response = await axios.get<UserProfileImage>(OBTAIN_PROFILE_IMAGE_URL, {
                     headers: {
-                        Authorization: `Bearer ${userJwt ?? ''}`
+                        Authorization: `Bearer ${userJwt}`
                     }
                 })
 
@@ -27,10 +31,9 @@ export const useFetchProfileImage = () => {
                     imageExtension: response.data.imageExtension,
                     stored: response.data.stored,
                     url: response.data.url,
-                    file: response.data.file // Si es necesario
+                    file: response.data.file
                 }
 
-                // Actualiza el estado en el store
                 dispatch(setProfileImage(profileImageData))
             } catch (err: unknown) {
                 if (axios.isAxiosError(err)) {
@@ -44,7 +47,7 @@ export const useFetchProfileImage = () => {
         }
 
         void fetchProfileImage()
-    }, [dispatch])
+    }, [dispatch, userJwt])
 
     return { loading, error }
 }

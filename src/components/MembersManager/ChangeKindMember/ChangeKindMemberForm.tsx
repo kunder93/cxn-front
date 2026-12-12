@@ -1,6 +1,6 @@
 import React from 'react'
 import { Formik, Field, Form, FormikValues, FormikProps } from 'formik'
-import { KindMember, UserProfile } from '../../../store/types/userTypes'
+import { KindMember, kindMemberByValue, UserProfile } from '../../../store/types/userTypes'
 import { FormControl, FormGroup, FormLabel, Form as BootstrapForm } from 'react-bootstrap'
 import { renderKindMember } from '../../../utility/userUtilities'
 import axios, { AxiosError, AxiosResponse } from 'axios'
@@ -80,7 +80,7 @@ const ChangeKindMemberForm = ({ formikRef, formData, updateLocalKindMember, setB
                             name="kindMember"
                             value={values.kindMember}
                             onChange={(e) => {
-                                const selectedKindMember = e.target.value as KindMember
+                                const selectedKindMember = kindMemberByValue[e.target.value]
                                 void setFieldValue('kindMember', selectedKindMember)
                             }}
                             aria-label="Seleccion tipo de socio."

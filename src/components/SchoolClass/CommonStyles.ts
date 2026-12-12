@@ -1,21 +1,21 @@
 import styled from 'styled-components'
 
-import { Camera, EnvelopeOpenHeart, GraphUpArrow, PatchQuestion } from 'react-bootstrap-icons'
-import { principalFontColor } from '../../components/Common/CommonStyles';
+import { BsCamera, BsEnvelopeOpenHeart, BsGraphUpArrow, BsPatchQuestion } from 'react-icons/bs'
+import { principalFontColor } from '../../components/Common/CommonStyles'
 
 /**
  * ICONS USED INTO ACCORDION CAROUSEL (5 icons)
  */
 export enum IconOptions {
-    DESARROLLO_COGNITIVO  = '/Common/icono_desarrollo_cognitivo.svg',
-    HABILIDADES_ACADEMICAS  = '/Common/icono_habilidades_academicas.svg',
-    HABILIDADES_SOCIALES  = '/Common/icono_habilidades_sociales_emocionales.svg',
-    HABILIDADES_EMOCIONALES  = '/Common/icono_habilidades_emocionales.svg',
-    DIVERSION_CREATIVIDAD  = '/Common/icono_diversion_creatividad.svg'
+    DESARROLLO_COGNITIVO = '/Common/icono_desarrollo_cognitivo.svg',
+    HABILIDADES_ACADEMICAS = '/Common/icono_habilidades_academicas.svg',
+    HABILIDADES_SOCIALES = '/Common/icono_habilidades_sociales_emocionales.svg',
+    HABILIDADES_EMOCIONALES = '/Common/icono_habilidades_emocionales.svg',
+    DIVERSION_CREATIVIDAD = '/Common/icono_diversion_creatividad.svg'
 }
 
 // Tipo para la ruta de la imagen
-export type IconPath = keyof typeof IconOptions;
+export type IconPath = keyof typeof IconOptions
 
 /**
  * Main content header used in schools pages as title container for styles
@@ -75,19 +75,19 @@ export const ContentSection = styled.section``
 /**
  * ICONS USED INTO ACCORDION HEADERS
  */
-export const GraphUpArrowStyled = styled(GraphUpArrow)`
+export const GraphUpArrowStyled = styled(BsGraphUpArrow)`
     width: 60px;
     height: 60px;
 `
-export const EnvelopeOpenHeartStyled = styled(EnvelopeOpenHeart)`
+export const EnvelopeOpenHeartStyled = styled(BsEnvelopeOpenHeart)`
     width: 60px;
     height: 60px;
 `
-export const PatchQuestionStyled = styled(PatchQuestion)`
+export const PatchQuestionStyled = styled(BsPatchQuestion)`
     width: 60px;
     height: 60px;
 `
-export const CameraStyled = styled(Camera)`
+export const CameraStyled = styled(BsCamera)`
     width: 60px;
     height: 60px;
 `
