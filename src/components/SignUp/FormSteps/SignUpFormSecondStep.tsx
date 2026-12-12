@@ -43,7 +43,7 @@ export interface SecondStepFormData {
  */
 const SignUpFormSecondStep = ({ formikProps, nextStepFunction, previousStepFunction }: SecondStepFormData): React.JSX.Element => (
     <ResponsiveMainContainer>
-        <FormField id="dni" name="dni" type="text" label="DNI:" placeholder="Tu DNI" formikProps={formikProps} />
+        <FormField id="dni" name="dni" type="text" label="DNI:" placeholder="12345678Z" formikProps={formikProps} />
         <FormField id="name" name="name" type="text" label="Nombre:" placeholder="Tu nombre" formikProps={formikProps} />
         <FormField id="firstSurname" name="firstSurname" type="text" label="Primer apellido:" placeholder="Tu primer apellido" formikProps={formikProps} />
         <FormField id="secondSurname" name="secondSurname" type="text" label="Segundo apellido:" placeholder="Tu segundo apellido" formikProps={formikProps} />
