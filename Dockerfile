@@ -1,4 +1,4 @@
-FROM node:23.1-alpine3.20 AS base
+FROM node:24-alpine AS base
 WORKDIR /app
 
 ARG VITE_LICHESS_CLIENT_ID
@@ -9,19 +9,25 @@ RUN npm ci
 
 COPY . .
 
-# Build estático para local y producción
+# === Build estático ===
 FROM base AS build
 RUN npm run build
 
+# === Desarrollo con hot reload (Vite) ===
+FROM base AS development
+ENV NODE_ENV=development
+EXPOSE 3000
+CMD ["npm", "start", "--", "--host", "0.0.0.0", "--port", "3000"]
+
 # === Local con Nginx (sin SSL) ===
-FROM nginx:1.25.3-alpine AS local
+FROM nginx:stable-alpine AS local
 COPY ./nginx/local.conf /etc/nginx/conf.d/default.conf
 COPY --from=build /app/dist /usr/share/nginx/html
 EXPOSE 80
 CMD ["nginx", "-g", "daemon off;"]
 
-# === Producción con Nginx + SSL ===
-FROM nginx:1.25.3-alpine AS production
+# === Producción con Nginx + SSL (stage por defecto) ===
+FROM nginx:stable-alpine AS production
 COPY ./nginx/nginx.conf /etc/nginx/conf.d/default.conf
 COPY ./nginx/common.conf /etc/nginx/conf.d/common.conf
 COPY ./nginx/ssl_common.conf /etc/nginx/conf.d/ssl_common.conf
@@ -29,10 +35,3 @@ COPY --from=build /app/dist /usr/share/nginx/html
 EXPOSE 80
 EXPOSE 443
 CMD ["nginx", "-g", "daemon off;"]
-
-# === Desarrollo con hot reload (Vite) ===
-FROM base AS development
-ARG NODE_ENV=development
-ENV NODE_ENV=$NODE_ENV
-EXPOSE 3000
-CMD ["npm", "start", "--", "--host", "0.0.0.0", "--port", "3000"]
