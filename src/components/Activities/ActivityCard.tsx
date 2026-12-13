@@ -4,6 +4,35 @@ import styled from 'styled-components'
 import { ActivityCategory, IActivity } from './Types'
 import { useActivityImage } from './Hooks'
 
+// Helper seguro para convertir [texto](url) y URLs planas en <a> clicables
+const renderDescriptionWithLinks = (text?: string): React.ReactNode => {
+    if (!text) return null
+
+    const tokenRegex = /(\[[^\]]+\]\(https?:\/\/[^\s)]+\)|https?:\/\/[^\s]+)/g
+    const parts = text.split(tokenRegex)
+
+    return parts.map((part, index) => {
+        const mdMatch = part.match(/^\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)$/)
+        if (mdMatch) {
+            return (
+                <a key={index} href={mdMatch[2]} target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()}>
+                    {mdMatch[1]}
+                </a>
+            )
+        }
+
+        if (/^https?:\/\/[^\s]+$/.test(part)) {
+            return (
+                <a key={index} href={part} target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()}>
+                    {part}
+                </a>
+            )
+        }
+
+        return <React.Fragment key={index}>{part}</React.Fragment>
+    })
+}
+
 const StyledCard = styled(Card)`
     border-radius: 8px;
     overflow: hidden;
@@ -13,7 +42,7 @@ const StyledCard = styled(Card)`
         box-shadow 0.2s ease-in-out;
     width: 320px;
     height: 380px;
-    cursor: pointer;
+    cursor: default;
     position: relative;
 
     &:hover {
@@ -62,9 +91,18 @@ const StyledCard = styled(Card)`
 
     .card-text {
         color: #555;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        height: 110px;
+        user-select: text;
+        -webkit-user-select: text;
+        cursor: text;
+        white-space: pre-line;
+        word-break: break-word;
+        overflow-wrap: anywhere;
+
+        a {
+            color: #0d6efd;
+            text-decoration: underline;
+            cursor: pointer;
+        }
     }
 `
 const DateWrapper = styled.div`
@@ -116,7 +154,7 @@ const ActivityCard: React.FC<ActivityCardProps> = ({ activity }) => {
             </div>
             <Card.Body>
                 <Card.Title>{activity.title}</Card.Title>
-                <Card.Text>{activity.description}</Card.Text>
+                <Card.Text className="swiper-no-swiping">{renderDescriptionWithLinks(activity.description)}</Card.Text>
                 <DateWrapper>
                     <span>Desde: {activity.startDate ? formatDate(new Date(activity.startDate)) : 'N/A'}</span>
                     <span>Hasta: {activity.endDate ? formatDate(new Date(activity.endDate)) : 'N/A'}</span>

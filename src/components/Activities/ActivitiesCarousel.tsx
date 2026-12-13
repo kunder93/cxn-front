@@ -71,6 +71,8 @@ const ActivitiesCarousel: React.FC<ActivitiesCarouselProps> = ({ activities, err
                 spaceBetween={0}
                 pagination={{ clickable: true }}
                 navigation
+                noSwiping
+                noSwipingClass="swiper-no-swiping"
                 modules={[Pagination, Navigation]}
                 breakpoints={{
                     1120: { slidesPerView: 1 },
