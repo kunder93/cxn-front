@@ -15,7 +15,15 @@ const renderDescriptionWithLinks = (text?: string): React.ReactNode => {
         const mdMatch = part.match(/^\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)$/)
         if (mdMatch) {
             return (
-                <a key={index} href={mdMatch[2]} target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()}>
+                <a
+                    key={index}
+                    href={mdMatch[2]}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={(e) => {
+                        e.stopPropagation()
+                    }}
+                >
                     {mdMatch[1]}
                 </a>
             )
@@ -23,7 +31,15 @@ const renderDescriptionWithLinks = (text?: string): React.ReactNode => {
 
         if (/^https?:\/\/[^\s]+$/.test(part)) {
             return (
-                <a key={index} href={part} target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()}>
+                <a
+                    key={index}
+                    href={part}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={(e) => {
+                        e.stopPropagation()
+                    }}
+                >
                     {part}
                 </a>
             )
