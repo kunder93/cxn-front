@@ -4,9 +4,19 @@ import { Alert } from 'react-bootstrap'
 import styled from 'styled-components'
 import LoadingTableSpinnerContainer from '../components/Common/LoadingTableSpinnerContainer'
 
+const PageContainer = styled.div`
+    padding: 0 12px 24px;
+
+    @media (min-width: 768px) {
+        padding: 0 24px 32px;
+    }
+`
+
 const Title = styled.h1`
     text-align: left;
     margin-top: 20px;
+    margin-bottom: 16px;
+    font-size: clamp(1.35rem, 4vw, 2rem);
     color: #333;
 `
 
@@ -19,15 +29,6 @@ const NoQuestionsMessage = styled.p`
     margin-top: 20px;
 `
 
-/**
- * MembersManagerPage component to manage club members.
- *
- * This page fetches and displays a list of users (club members)
- * and shows a loading spinner or an error message based on the
- * loading state and the result of the API call.
- *
- * @returns {React.JSX.Element} The rendered Members Manager page.
- */
 const MembersManagerPage = (): React.JSX.Element => {
     const { data, error, loaded } = useAxiosGetAllUsersData()
 
@@ -40,10 +41,10 @@ const MembersManagerPage = (): React.JSX.Element => {
     }
 
     return (
-        <>
+        <PageContainer>
             <Title>Gestión de socios del club:</Title>
             {data?.usersList ? <MembersManagerTable usersData={data.usersList} /> : <NoQuestionsMessage>No hay usuarios que mostrar.</NoQuestionsMessage>}
-        </>
+        </PageContainer>
     )
 }
 
