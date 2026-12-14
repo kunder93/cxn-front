@@ -43,6 +43,8 @@ export interface SignUpFormValues {
     secondSurname: string
     gender: string
     birthDate: Date
+    isDependentFamilyMember: boolean
+    dependentSponsorFullName: string
     //Third step
     postalCode: string
     apartmentNumber: string
