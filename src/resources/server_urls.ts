@@ -1,4 +1,9 @@
-export const BASE_URL = process.env.NODE_ENV === 'production' ? 'https://xadreznaron.es:4443/' : 'http://localhost:8080/'
+const rawEnvUrl: unknown = import.meta.env.VITE_API_BASE_URL
+const envBaseUrl = typeof rawEnvUrl === 'string' && rawEnvUrl.trim().length > 0 ? rawEnvUrl.trim() : undefined
+
+const rawBaseUrl = envBaseUrl ?? (import.meta.env.DEV ? 'http://localhost:8080/' : 'https://xadreznaron.es:4443/')
+
+export const BASE_URL = rawBaseUrl.endsWith('/') ? rawBaseUrl : `${rawBaseUrl}/`
 
 export const LOGIN_URL = BASE_URL + 'api/auth/signinn'
 
