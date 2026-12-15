@@ -1,5 +1,6 @@
 {
   "compilerOptions": {
+    "types": ["vite/client", "node"],
     "target": "es2022",
     "lib": [
       "dom",
@@ -27,9 +28,8 @@
     "noImplicitReturns": true,
     "noImplicitAny": true,
     "strictNullChecks": true,
-    "baseUrl": "src",
     "paths": {
-      "*": ["*"]
+      "*": ["./src/*"]
     },
     "jsx": "react-jsx"
   },
