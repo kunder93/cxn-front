@@ -58,6 +58,7 @@
         "@eslint/eslintrc": "^3.3.0",
         "@eslint/js": "^9.21.0",
         "@playwright/test": "^1.50.1",
+        "@types/node": "^26.6.12",
         "@types/react-helmet": "^6.1.11",
         "@typescript-eslint/parser": "^8.24.1",
         "@vitejs/plugin-react": "^6.3.1",

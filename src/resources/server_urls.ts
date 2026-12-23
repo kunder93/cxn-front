@@ -1,4 +1,9 @@
-export const BASE_URL = process.env.NODE_ENV === 'production' ? 'https://xadreznaron.es:4443/' : 'http://localhost:8080/'
+const rawEnvUrl: unknown = import.meta.env.VITE_API_BASE_URL
+const envBaseUrl = typeof rawEnvUrl === 'string' && rawEnvUrl.trim().length > 0 ? rawEnvUrl.trim() : undefined
+
+const rawBaseUrl = envBaseUrl ?? (import.meta.env.DEV ? 'http://localhost:8080/' : 'https://xadreznaron.es:4443/')
+
+export const BASE_URL = rawBaseUrl.endsWith('/') ? rawBaseUrl : `${rawBaseUrl}/`
 
 export const LOGIN_URL = BASE_URL + 'api/auth/signinn'
 
@@ -91,3 +96,5 @@ export const USER_TEAM_PREFERENCES = BASE_URL + 'api/team/preference'
 export const FORGOT_PASSWORD_SEND_TOKEM_EMAIL_URL = BASE_URL + 'api/ott/my-generate-url'
 
 export const SET_NEW_PASSWORD_URL = BASE_URL + 'api/ott/my-generate-url/password/reset'
+
+export const CHESS_QUESTION_CHANGE_ARCHIVED_STATE = CHESS_QUESTION_URL + '/changeChessQuestionArchived'

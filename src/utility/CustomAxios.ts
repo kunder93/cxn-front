@@ -82,6 +82,7 @@ export interface IChessQuestion {
     message: string
     date: Date
     seen: boolean
+    archived: boolean
 }
 
 export interface IChessQuestionsList {

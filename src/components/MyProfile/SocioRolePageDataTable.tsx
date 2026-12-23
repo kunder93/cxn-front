@@ -3,7 +3,7 @@ import { Button, Container } from 'react-bootstrap'
 import styled from 'styled-components'
 import SectionRow from './ChangePassword/SectionRow'
 import ChangeEmailModal from './ChangeEmail/ChangeEmailModal'
-import { UserProfile, UserRole } from 'store/types/userTypes'
+import { UserProfile } from 'store/types/userTypes'
 import { renderGenderValues, renderKindMember, renderUserRoles } from '../../utility/userUtilities'
 import UnsubscribeMemberModal from './UnsubscribeMember/UnsubscribeMemberModal'
 import ChangePasswordModal from './ChangePassword/ChangePasswordModal'
@@ -22,53 +22,61 @@ const StyledContainer = styled(Container)`
     border: 1px solid #dee2e6;
     border-radius: 5px;
     font-family: 'Montserrat', sans-serif;
-    box-sizing: border-box; // Add this to prevent overflow
+    box-sizing: border-box;
 
     @media (max-width: 768px) {
         flex-direction: column;
-        padding: 0.5em;
+        padding: 0.75em 0.5em;
         margin: 0;
         width: 100%;
-        overflow-x: hidden; // Prevent horizontal scroll
+        max-width: 100%;
+        overflow-x: clip;
     }
 `
 
 const LeftColumn = styled.div`
     width: 70%;
+    min-width: 0;
     padding-right: 2em;
-    order: 1; // Default order
+    order: 1;
 
     @media (max-width: 768px) {
         width: 100%;
-        margin-top: 2em;
-        padding: 0 0.5em;
-        order: 2; // Moves to second position on mobile
+        max-width: 100%;
+        margin-top: 1.5em;
+        padding: 0 0.25em;
+        order: 2;
     }
 `
 
 const RightColumn = styled.div`
     width: 30%;
+    min-width: 0;
     display: flex;
     flex-direction: column;
     align-items: center;
-    order: 2; // Default order
+    order: 2;
 
     @media (max-width: 768px) {
         width: 100%;
-        margin-top: 1em;
-        padding: 0 0.5em;
-        order: 1; // Moves to first position on mobile
+        max-width: 100%;
+        margin-top: 0.5em;
+        padding: 0 0.25em;
+        order: 1;
     }
 `
 
 const ProfileImageContainer = styled.div`
-    margin-bottom: 2em;
+    margin-bottom: 1.5em;
     display: flex;
     justify-content: center;
+    align-items: center;
     border-radius: 50%;
     overflow: hidden;
+    flex-shrink: 0;
 
-    img {
+    img,
+    svg {
         width: 150px;
         height: 150px;
         object-fit: cover;
@@ -77,7 +85,8 @@ const ProfileImageContainer = styled.div`
     @media (max-width: 768px) {
         margin-bottom: 1em;
 
-        img {
+        img,
+        svg {
             width: 100px;
             height: 100px;
         }
@@ -90,64 +99,83 @@ const ButtonRow = styled.div`
     gap: 0.75em;
     width: 100%;
     padding: 0 0.5em;
+    box-sizing: border-box;
 
     button {
         width: 100%;
-        padding: 0.75em; // Increased padding for better tap target
-        font-size: 170%; // Slightly larger font
+        min-height: 44px;
+        padding: 0.65em 0.9em;
+        font-size: 1rem;
         font-weight: 600;
         border-radius: 8px;
+        white-space: normal;
+        overflow-wrap: anywhere;
     }
 
     @media (max-width: 768px) {
+        padding: 0 0.25em;
+        gap: 0.65em;
+
         button {
-            font-size: 1.4em;
+            font-size: 0.95rem;
+            padding: 0.7em 0.85em;
         }
     }
 
     @media (max-width: 480px) {
-        gap: 0.6em;
+        gap: 0.55em;
 
         button {
-            font-size: 1.4em; // Keep font readable on small screens
-            padding: 0.9em; // Make buttons taller for better tap usability
+            font-size: 0.92rem;
+            padding: 0.75em 0.8em;
         }
     }
 `
 
 const ProfileDataContainer = styled.div`
     margin-top: 1em;
-    padding: 1em;
+    padding: 1em 1.25em;
     background-color: white;
     border-radius: 8px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
     box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    word-break: break-word;
 
     @media (max-width: 768px) {
-        padding: 0.5em;
+        padding: 0.75em 0.85em;
         margin-top: 0.5em;
-        width: 100%;
+        font-size: 0.92rem;
+    }
+
+    @media (max-width: 480px) {
+        padding: 0.65em 0.75em;
+        font-size: 0.88rem;
     }
 `
 
 const Title = styled.h1`
-    margin-bottom: 1em;
+    margin-bottom: 0.85em;
     color: #343a40;
-    font-size: 2.5em;
+    font-size: 2rem;
     font-weight: 700;
     padding: 0 0.5em;
+    overflow-wrap: anywhere;
 
     @media (max-width: 768px) {
-        font-size: 1.5em;
-        margin-bottom: 0.75em;
+        font-size: 1.45rem;
+        margin-bottom: 0.5em;
         text-align: center;
         padding: 0 0.25em;
     }
 
     @media (max-width: 480px) {
-        font-size: 1.3em;
+        font-size: 1.25rem;
     }
 `
+
 const ProfileImage = styled(Image)`
     width: 150px;
     height: 150px;
@@ -162,15 +190,14 @@ const ProfileImage = styled(Image)`
 `
 
 const ProfileActionButtonsContainer = styled.div`
-    @media (max-width: 768px) {
-        width: 100%;
-    }
+    width: 100%;
+    max-width: 100%;
 `
 
 const SocioRolePageDataTable = (): React.JSX.Element => {
     const { modalType, openModal, closeModal } = useModal()
     const userProfile: UserProfile = useAppSelector((state) => state.users.userProfile)
-    const profileImage = useAppSelector((state) => state.users.profileImage) // Fetch profile image separately
+    const profileImage = useAppSelector((state) => state.users.profileImage)
     const isInitialProfileImage = profileImage.url === '' && !profileImage.stored
 
     let profileImageSrc: string
@@ -185,7 +212,6 @@ const SocioRolePageDataTable = (): React.JSX.Element => {
 
     return (
         <StyledContainer id="My profile page container">
-            {/* Left column for profile data */}
             <LeftColumn>
                 <Title>Información personal:</Title>
                 <ProfileDataContainer>
@@ -200,12 +226,10 @@ const SocioRolePageDataTable = (): React.JSX.Element => {
                 </ProfileDataContainer>
             </LeftColumn>
 
-            {/* Right column for profile image and action buttons */}
             <RightColumn>
                 <ProfileImageContainer>
-                    {/* Show icon if there's no image, else show profile image */}
                     {isInitialProfileImage ? (
-                        <BsPersonBoundingBox size={150} /> // Custom size for icon
+                        <BsPersonBoundingBox size={150} aria-hidden="true" />
                     ) : (
                         <ProfileImage src={profileImageSrc} alt="Imagen de perfil" rounded />
                     )}
@@ -238,21 +262,19 @@ const SocioRolePageDataTable = (): React.JSX.Element => {
                         >
                             Darse de baja
                         </Button>
-                        {!userProfile.userRoles.includes(UserRole.SOCIO_CANDIDATO) && (
-                            <Button
-                                onClick={() => {
-                                    openModal('payments')
-                                }}
-                                variant="info"
-                            >
-                                Sección de pagos
-                            </Button>
-                        )}
+
+                        <Button
+                            onClick={() => {
+                                openModal('payments')
+                            }}
+                            variant="info"
+                        >
+                            Sección de pagos
+                        </Button>
                     </ButtonRow>
                 </ProfileActionButtonsContainer>
             </RightColumn>
 
-            {/* Modals for profile actions */}
             <ChangeEmailModal
                 show={modalType === 'email'}
                 onHide={closeModal}
