@@ -29,6 +29,8 @@ export interface UserFormData {
     city: string
     countryNumericCode: number
     countrySubdivisionName: string
+    isDependentFamilyMember: boolean
+    dependentSponsorFullName: string
 }
 
 export interface SignUpFormValues {
@@ -43,6 +45,8 @@ export interface SignUpFormValues {
     secondSurname: string
     gender: string
     birthDate: Date
+    isDependentFamilyMember: boolean
+    dependentSponsorFullName: string
     //Third step
     postalCode: string
     apartmentNumber: string

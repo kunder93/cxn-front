@@ -50,6 +50,15 @@ export const SignUpFormValidationSchema: Yup.ObjectSchema<SignUpFormValues> = Yu
         .required('Se necesita una fecha de nacimiento.')
         .min(subYears(new Date(), 120), 'La fecha de nacimiento debe ser al menos de 120 años atrás.')
         .max(new Date(), 'No debe exceder el: ' + format(new Date(), 'dd/MM/yyyy')),
+    isDependentFamilyMember: Yup.boolean().defined(),
+    dependentSponsorFullName: Yup.string()
+        .defined()
+        .when('isDependentFamilyMember', {
+            is: true,
+            then: (schema) =>
+                schema.trim().required('Se requiere el nombre y apellidos del socio familiar.').max(60, 'El nombre completo no debe exceder 60 caracteres.'),
+            otherwise: (schema) => schema.notRequired()
+        }),
 
     //Third step fields
     postalCode: Yup.string()

@@ -61,7 +61,7 @@ const MEMBERSHIP_NOTES: readonly string[] = [
     // Ajusta aquí las cuotas y condiciones vigentes de la temporada actual
     'Cuota general de socio: 40 €/año (mayores de 18 años).',
     'Cuota juvenil: 20 €/año (menores de 18 años).',
-    'Menores de 18 años dependientes económicamente de un socio adulto: 0 €.',
+    'Dependientes económicamente de un socio de número: 0 €.',
     'Puedes fraccionar el pago de forma mensual.',
     'Ficha federativa (para jugar competiciones oficiales y sumar ELO autonómico/nacional): 15 € a partir de 14 años y 0 € para menores de 14.'
 ]
@@ -76,6 +76,8 @@ const initialValues: SignUpFormValues = {
     secondSurname: '',
     gender: '',
     birthDate: new Date(),
+    isDependentFamilyMember: false,
+    dependentSponsorFullName: '',
     postalCode: '',
     apartmentNumber: '',
     building: '',
