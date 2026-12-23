@@ -94,6 +94,8 @@ const useFormSubmit = () => {
      * @param actions - Formik helpers used to reset `isSubmitting` when finished.
      */
     const handleSubmit = async (values: SignUpFormValues, actions: FormikHelpers<SignUpFormValues>) => {
+        const isDependent = values.isDependentFamilyMember
+        const sponsorFullName = isDependent ? values.dependentSponsorFullName.trim() : ''
         // Trim text fields and uppercase the DNI before sending so validation and storage stay consistent.
         const userData: UserFormData = {
             email: values.email.trim(),
@@ -110,7 +112,9 @@ const useFormSubmit = () => {
             street: values.street.trim(),
             city: values.city.trim(),
             countryNumericCode: values.countryNumericCode,
-            countrySubdivisionName: values.countrySubdivisionName
+            countrySubdivisionName: values.countrySubdivisionName,
+            isDependentFamilyMember: values.isDependentFamilyMember,
+            dependentSponsorFullName: sponsorFullName
         }
 
         try {

@@ -3,7 +3,7 @@ import { Button, Container } from 'react-bootstrap'
 import styled from 'styled-components'
 import SectionRow from './ChangePassword/SectionRow'
 import ChangeEmailModal from './ChangeEmail/ChangeEmailModal'
-import { UserProfile, UserRole } from 'store/types/userTypes'
+import { UserProfile } from 'store/types/userTypes'
 import { renderGenderValues, renderKindMember, renderUserRoles } from '../../utility/userUtilities'
 import UnsubscribeMemberModal from './UnsubscribeMember/UnsubscribeMemberModal'
 import ChangePasswordModal from './ChangePassword/ChangePasswordModal'
@@ -262,16 +262,15 @@ const SocioRolePageDataTable = (): React.JSX.Element => {
                         >
                             Darse de baja
                         </Button>
-                        {!userProfile.userRoles.includes(UserRole.SOCIO_CANDIDATO) && (
-                            <Button
-                                onClick={() => {
-                                    openModal('payments')
-                                }}
-                                variant="info"
-                            >
-                                Sección de pagos
-                            </Button>
-                        )}
+
+                        <Button
+                            onClick={() => {
+                                openModal('payments')
+                            }}
+                            variant="info"
+                        >
+                            Sección de pagos
+                        </Button>
                     </ButtonRow>
                 </ProfileActionButtonsContainer>
             </RightColumn>
