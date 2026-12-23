@@ -50,7 +50,8 @@ jobs:
                   push: ${{ github.event_name == 'push' }}
                   tags: ${{ steps.meta.outputs.tags }}
                   labels: ${{ steps.meta.outputs.labels }}
-                  build-args: |
-                      VITE_LICHESS_CLIENT_ID=${{ secrets.VITE_LICHESS_CLIENT_ID }}
+                  build-args:  |
+                        VITE_LICHESS_CLIENT_ID=${{ secrets.VITE_LICHESS_CLIENT_ID }}
+                        VITE_API_BASE_URL=${{ vars.VITE_API_BASE_URL }}
                   cache-from: type=gha
                   cache-to: type=gha,mode=max
