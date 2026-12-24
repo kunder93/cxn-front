@@ -72,7 +72,8 @@ export enum ProfileSection {
     MembersPaymentsManager = 'MembersPaymentsManager',
     MembersResources = 'MembersResources',
     LeaguePage = 'LeaguePage',
-    ClubFeesPage = 'ClubFeesPage'
+    ClubFeesPage = 'ClubFeesPage',
+    EmailSenderPage = 'EmailSenderPage'
 }
 
 interface SidebarProps {

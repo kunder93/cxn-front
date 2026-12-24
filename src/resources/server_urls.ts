@@ -102,3 +102,5 @@ export const CHESS_QUESTION_CHANGE_ARCHIVED_STATE = CHESS_QUESTION_URL + '/chang
 export const ORGANIZATION_SETTINGS_URL = BASE_URL + 'api/organizationSettings'
 
 export const ORGANIZATION_FEES_URL = ORGANIZATION_SETTINGS_URL + '/fees'
+
+export const ORGANIZATION_NOTIFICATION_EMAILS_URL = BASE_URL + 'api/organizationNotificationEmails'

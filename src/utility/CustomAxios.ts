@@ -13,7 +13,8 @@ import {
     GET_USER_PAYMENTS_URL,
     GET_USER_PROFILE_URL,
     PAYMENT_URL,
-    ORGANIZATION_FEES_URL
+    ORGANIZATION_FEES_URL,
+    ORGANIZATION_NOTIFICATION_EMAILS_URL
 } from '../resources/server_urls'
 import { LoginFormValues } from '../components/login/LoginForm'
 import { ChangeKindMemberValues } from '../components/MembersManager/ChangeKindMember/ChangeKindMemberForm'
@@ -158,6 +159,15 @@ export interface IOrganizationFees {
     membershipFee: number
     candidateMembershipFee: number
     federationFee: number
+}
+
+export interface IOrganizationNotificationEmail {
+    id: number
+    email: string
+}
+
+export const useAxiosGetOrganizationNotificationEmails = () => {
+    return useAxios<IOrganizationNotificationEmail[]>(ORGANIZATION_NOTIFICATION_EMAILS_URL)
 }
 
 export const useAxiosGetOrganizationFees = () => {

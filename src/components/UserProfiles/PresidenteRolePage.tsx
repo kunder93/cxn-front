@@ -35,7 +35,10 @@ const sections: ProfileMenuSection[] = [
         key: '2',
         icon: <BsSliders size="3rem" />,
         title: 'Configuración del club',
-        buttons: [{ section: ProfileSection.ClubFeesPage, text: 'Cuotas', buttonIndex: 8 }]
+        buttons: [
+            { section: ProfileSection.ClubFeesPage, text: 'Cuotas', buttonIndex: 8 },
+            { section: ProfileSection.EmailSenderPage, text: 'Notificaciones Correo', buttonIndex: 9 }
+        ]
     }
 ]
 
