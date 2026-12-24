@@ -98,3 +98,7 @@ export const FORGOT_PASSWORD_SEND_TOKEM_EMAIL_URL = BASE_URL + 'api/ott/my-gener
 export const SET_NEW_PASSWORD_URL = BASE_URL + 'api/ott/my-generate-url/password/reset'
 
 export const CHESS_QUESTION_CHANGE_ARCHIVED_STATE = CHESS_QUESTION_URL + '/changeChessQuestionArchived'
+
+export const ORGANIZATION_SETTINGS_URL = BASE_URL + 'api/organizationSettings'
+
+export const ORGANIZATION_FEES_URL = ORGANIZATION_SETTINGS_URL + '/fees'
