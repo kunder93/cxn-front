@@ -12,7 +12,8 @@ import {
     GET_ALL_USERS_PAYMENTS_URL,
     GET_USER_PAYMENTS_URL,
     GET_USER_PROFILE_URL,
-    PAYMENT_URL
+    PAYMENT_URL,
+    ORGANIZATION_FEES_URL
 } from '../resources/server_urls'
 import { LoginFormValues } from '../components/login/LoginForm'
 import { ChangeKindMemberValues } from '../components/MembersManager/ChangeKindMember/ChangeKindMemberForm'
@@ -151,6 +152,16 @@ export const useAxiosGetUserPayments = (userDni: string) => {
 
 export const useAxiosGetOwnPayments = () => {
     return useAxios<IPaymentDetails[]>(PAYMENT_URL)
+}
+
+export interface IOrganizationFees {
+    membershipFee: number
+    candidateMembershipFee: number
+    federationFee: number
+}
+
+export const useAxiosGetOrganizationFees = () => {
+    return useAxios<IOrganizationFees>(ORGANIZATION_FEES_URL)
 }
 
 export const useAxiosGetUserData = (userDni: string) => {

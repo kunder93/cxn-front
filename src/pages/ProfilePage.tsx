@@ -20,6 +20,7 @@ import ActivitiesManager from './ActivitiesManager'
 import { MembersPaymentsPage } from './MembersPaymentsPage'
 import { MembersResourcesPage } from './MembersResourcesPages'
 import ChessLeaguePage from './ChessLeaguePage'
+import ClubFeesPage from './ClubFeesPage'
 
 const MainPageContainer = styled.div`
     width: 100%;
@@ -97,7 +98,6 @@ const SkeletonContent = styled.div`
 
 const sectionComponents: Record<ProfileSection, React.FC<{ changePage: (section: ProfileSection) => void }>> = {
     // ... keep your existing section components same as before ...
-
     [ProfileSection.UserPage]: SocioRolePage,
     [ProfileSection.ChessData]: ChessProfile,
     [ProfileSection.MemberCandidate]: MemberCandidate,
@@ -111,7 +111,8 @@ const sectionComponents: Record<ProfileSection, React.FC<{ changePage: (section:
     [ProfileSection.ActivitiesManager]: ActivitiesManager,
     [ProfileSection.MembersPaymentsManager]: MembersPaymentsPage,
     [ProfileSection.MembersResources]: MembersResourcesPage,
-    [ProfileSection.LeaguePage]: ChessLeaguePage
+    [ProfileSection.LeaguePage]: ChessLeaguePage,
+    [ProfileSection.ClubFeesPage]: ClubFeesPage
 }
 
 const ProfilePage = (): React.JSX.Element => {
