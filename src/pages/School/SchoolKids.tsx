@@ -1,3 +1,5 @@
+import { useEffect, useState } from 'react'
+import axios from 'axios'
 import { HeaderPicture, MainContainerStyled, MainContentContainer, PageHeaderImage } from '../../components/Common/CommonStyles'
 import BenefitsAccordion, { BenefitsAccordionProps } from '../../components/SchoolClass/BenefitsAccordion'
 import {
@@ -12,16 +14,22 @@ import {
     SummaryContentSection
 } from '../../components/SchoolClass/CommonStyles'
 import { PhotoData } from 'components/SchoolClass/ClassPhotoGalleryCarousel'
-import { Button } from 'react-bootstrap'
-import { BsFiletypePdf } from 'react-icons/bs'
+import { Alert, Button, Spinner } from 'react-bootstrap'
+import { BsFiletypePdf, BsImage } from 'react-icons/bs'
 import usePageTitle from '../../components/Common/hooks/usePageTitle'
+import { CLASS_POSTER_URL } from '../../resources/server_urls'
+
+interface IClassSchedulePoster {
+    season: number
+    fileType: string
+}
 
 const pageTitle = 'Escuela infantil Círculo Xadrez Narón'
 
 const pageSubTitle = 'Compartir nuestra pasión por el ajedrez al mismo tiempo que aprendemos y crecemos como personas.'
 
 const summaryParagraph =
-    'Nos apasiona el ajedrez y estamos emocionados de compartir esta pasión con todos vosotros. Aquí no sólo aprendeás movimientos de piezas,descubrirás un universo de estrategia, amistad y diversión.'
+    'Nos apasiona el ajedrez y estamos emocionados de compartir esta pasión con todos vosotros. Aquí no sólo aprenderás movimientos de piezas, descubrirás un universo de estrategia, amistad y diversión.'
 
 const headerImageSrc = '/ChessClass/SchoolHeaderImage.avif'
 
@@ -61,15 +69,15 @@ const carouselBenefits = [
             },
             {
                 subtitle: '',
-                text: 'El ajedrez te enseña a esperar tu turno y a no ponerte nervioso cuando estás en plena partida.Un entrenamiento para ser paciente y mantener la calma.'
+                text: 'El ajedrez te enseña a esperar tu turno y a no ponerte nervioso cuando estás en plena partida. Un entrenamiento para ser paciente y mantener la calma.'
             },
             {
                 subtitle: '',
-                text: 'El ajedrez te enseña a esperar tu turno y a no ponerte nervioso cuando estás en plena partida.Un entrenamiento para ser paciente y mantener la calma.'
+                text: 'El ajedrez te enseña a esperar tu turno y a no ponerte nervioso cuando estás en plena partida. Un entrenamiento para ser paciente y mantener la calma.'
             },
             {
                 subtitle: '',
-                text: 'Jugar con otros te hace entender cómo piensan y juegan. Aprendes a respetar cómo juegan tus oponentes y a entender que todos tienen su forma de hacer las cosas'
+                text: 'Jugar con otros te hace entender cómo piensan y juegan. Aprendes a respetar cómo juegan tus oponentes y a entender que todos tienen su forma de hacer las cosas.'
             }
         ]
     },
@@ -124,7 +132,7 @@ const faqKidsSchoolPairsQuestionAnswer = [
     },
     {
         question: '¿Cuánto cuesta?',
-        answer: 'El precio para la curso 2023/2024 fue de 13,05  € al mes.'
+        answer: 'El precio para la curso 2023/2024 fue de 13,05 € al mes.'
     },
     {
         question: '¿Necesito comprar algo para las clases o llevar algún material?',
@@ -148,47 +156,175 @@ const photosData: PhotoData[] = [
 ]
 
 const accordionData: BenefitsAccordionProps = {
-    carouselBenefits: carouselBenefits,
+    carouselBenefits,
     initialQuestionsFormTopic: 'CLASES INFANTILES',
     faqList: faqKidsSchoolPairsQuestionAnswer,
-    photosData: photosData,
+    photosData,
     chessQuestionsFormCategory: 'CLASES NIÑOS'
-}
-
-function openPdfWindow() {
-    // URL del PDF
-    const pdfUrl = '/ChessClass/KidsClass/CartelClases26_27.pdf'
-
-    // Abre una nueva ventana y carga el PDF
-    window.open(pdfUrl, '_blank')
 }
 
 const SchoolKids = (): React.JSX.Element => {
     usePageTitle('CXN Escuela infantil')
+
+    const [poster, setPoster] = useState<IClassSchedulePoster | null>(null)
+    const [loading, setLoading] = useState(true)
+    const [error, setError] = useState(false)
+    const [opening, setOpening] = useState(false)
+
+    useEffect(() => {
+        const controller = new AbortController()
+
+        const loadPoster = async (): Promise<void> => {
+            try {
+                setLoading(true)
+                setError(false)
+
+                const response = await axios.get<IClassSchedulePoster>(CLASS_POSTER_URL, {
+                    signal: controller.signal
+                })
+
+                setPoster(response.data)
+            } catch (err) {
+                if (controller.signal.aborted) return
+
+                if (axios.isAxiosError(err) && err.response?.status === 404) {
+                    setPoster(null)
+                    return
+                }
+
+                console.error('Error loading class poster metadata:', err)
+                setError(true)
+            } finally {
+                if (!controller.signal.aborted) {
+                    setLoading(false)
+                }
+            }
+        }
+
+        void loadPoster()
+
+        return () => {
+            controller.abort()
+        }
+    }, [])
+
+    const openPoster = async (): Promise<void> => {
+        if (!poster || opening) return
+
+        // Abrimos la pestaña antes de realizar la petición para evitar
+        // que el navegador bloquee la apertura por ser asíncrona.
+        const newWindow = window.open('', '_blank')
+
+        if (!newWindow) {
+            window.alert('El navegador ha bloqueado la apertura del cartel. Permite las ventanas emergentes para continuar.')
+            return
+        }
+
+        setOpening(true)
+
+        try {
+            const response = await axios.get<Blob>(`${CLASS_POSTER_URL}/file`, {
+                responseType: 'blob'
+            })
+
+            // Utilizamos el Content-Type real devuelto por el backend.
+            const contentType = response.headers['content-type'] || response.data.type
+
+            if (!contentType || contentType === 'application/octet-stream') {
+                throw new Error('El servidor no ha proporcionado un tipo de archivo válido.')
+            }
+
+            const blob = new Blob([response.data], {
+                type: contentType
+            })
+
+            const fileUrl = URL.createObjectURL(blob)
+
+            newWindow.location.href = fileUrl
+
+            // Liberamos la URL temporal al cerrar la pestaña.
+            newWindow.addEventListener(
+                'beforeunload',
+                () => {
+                    URL.revokeObjectURL(fileUrl)
+                },
+                { once: true }
+            )
+        } catch (err) {
+            newWindow.close()
+
+            console.error('Error loading class poster file:', err)
+
+            window.alert('No se ha podido cargar el cartel de las clases. Inténtalo de nuevo.')
+        } finally {
+            setOpening(false)
+        }
+    }
+
+    const getSeasonLabel = (season: number): string => {
+        return `${String(season)} / ${String(season + 1).slice(-2)}`
+    }
+
+    const isPdf = poster?.fileType.toLowerCase() === 'application/pdf' || poster?.fileType.toLowerCase() === 'pdf'
+
     return (
         <MainContainerStyled>
             <HeaderPicture>
                 <source srcSet={headerImageSrc} type="image/avif" />
-                <PageHeaderImage src={headerImageSrc} alt="Clase vacia" title="Clase vacia" />
+                <PageHeaderImage src={headerImageSrc} alt="Clase vacía" title="Clase vacía" />
             </HeaderPicture>
+
             <MainContentContainer>
                 <MainContentHeader>
                     <PageTitle>{pageTitle}</PageTitle>
+
                     <PageSubTittle>{pageSubTitle}</PageSubTittle>
-                    <div className="d-flex align-items-center justify-content-center">
-                        <Button style={{}} variant="success" onClick={openPdfWindow}>
-                            {' '}
-                            <BsFiletypePdf size={40}></BsFiletypePdf>¡ Cartel de las clases 2026 / 27 !
-                        </Button>
+
+                    <div className="d-flex align-items-center justify-content-center mt-3">
+                        {loading ? (
+                            <Button variant="success" disabled>
+                                <Spinner animation="border" size="sm" className="me-2" />
+                                Cargando cartel...
+                            </Button>
+                        ) : error ? (
+                            <Alert variant="warning" className="mb-0">
+                                No se ha podido cargar el cartel de las clases.
+                            </Alert>
+                        ) : poster ? (
+                            <Button
+                                variant="success"
+                                onClick={() => {
+                                    void openPoster()
+                                }}
+                                disabled={opening}
+                            >
+                                {opening ? (
+                                    <Spinner animation="border" size="sm" className="me-2" />
+                                ) : isPdf ? (
+                                    <BsFiletypePdf size={40} className="me-2" />
+                                ) : (
+                                    <BsImage size={40} className="me-2" />
+                                )}
+                                ¡Cartel de las clases {getSeasonLabel(poster.season)}!
+                            </Button>
+                        ) : (
+                            <Alert variant="info" className="mb-0">
+                                Actualmente no hay ningún cartel de clases disponible.
+                            </Alert>
+                        )}
                     </div>
                 </MainContentHeader>
+
                 <SummaryContentSection>
                     <ShortSummaryParagraph>{summaryParagraph}</ShortSummaryParagraph>
+
                     <ShortSummaryPicture>
                         <source srcSet={summaryImageSrc} type="image/avif" />
+
                         <ShortSummaryImage src={summaryImageSrc} alt="Amor caballuno" title="Amor caballuno" />
                     </ShortSummaryPicture>
                 </SummaryContentSection>
+
                 <ContentSection>
                     <BenefitsAccordion {...accordionData} />
                 </ContentSection>

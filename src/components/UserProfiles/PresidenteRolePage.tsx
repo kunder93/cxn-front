@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { BsPeople, BsGear, BsSliders } from 'react-icons/bs'
+import { BsPeople, BsGear, BsSliders, BsBookHalf } from 'react-icons/bs'
 import { ProfileSection } from './SideBar'
 import NavigationButton from './CommonComponents/NavigationButton'
 import { ProfileMenuSection, RolePageProps } from './types'
@@ -39,6 +39,12 @@ const sections: ProfileMenuSection[] = [
             { section: ProfileSection.ClubFeesPage, text: 'Cuotas', buttonIndex: 8 },
             { section: ProfileSection.EmailSenderPage, text: 'Notificaciones Correo', buttonIndex: 9 }
         ]
+    },
+    {
+        key: '3',
+        icon: <BsBookHalf size="3rem" />,
+        title: 'Configuración de las clases',
+        buttons: [{ section: ProfileSection.KidsClassConfigPage, text: 'Clases de niños', buttonIndex: 10 }]
     }
 ]
 
