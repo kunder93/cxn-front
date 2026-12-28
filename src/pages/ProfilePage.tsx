@@ -22,7 +22,7 @@ import { MembersResourcesPage } from './MembersResourcesPages'
 import ChessLeaguePage from './ChessLeaguePage'
 import ClubFeesPage from './ClubFeesPage'
 import EmailSenderPage from './EmailSenderPage'
-import { KidsClassConfigPage } from './KidsClassConfigPage'
+import KidsClassConfigPage from './KidsClassConfigPage'
 
 const MainPageContainer = styled.div`
     width: 100%;
