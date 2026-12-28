@@ -7,8 +7,7 @@ import type { Column, CellProps } from 'react-table'
 
 import { Button, Table, Spinner, OverlayTrigger, Tooltip } from 'react-bootstrap'
 
-import { BsTrash3, BsEye, BsEyeSlash, BsQuestionCircle, BsArchive, BsArchiveFill, BsChevronDown, BsChevronUp } from 'react-icons/bs'
-
+import { BsTrash3, BsEye, BsEyeSlash, BsQuestionCircle, BsArchive, BsArchiveFill, BsChevronDown, BsChevronUp, BsEnvelope } from 'react-icons/bs'
 import axios from 'axios'
 import { format, isValid } from 'date-fns'
 import styled from 'styled-components'
@@ -249,7 +248,7 @@ const ExpandMessageButton = styled.button`
 
 const QuestionCardActions = styled.div`
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 0.6rem;
     padding-top: 0.85rem;
     border-top: 1px solid #e9ecef;
@@ -272,7 +271,6 @@ const QuestionCardActions = styled.div`
         }
     }
 `
-
 const EmptyState = styled.div`
     padding: 2rem 1rem;
     text-align: center;
@@ -381,6 +379,16 @@ const ChessQuestionsTable = ({ data: initialData }: ChessQuestionsTableProps): R
 
     const { showNotification } = useNotificationContext()
     const userJwt = useAppSelector<string | null>((state) => state.users.jwt)
+
+    const handleReplyByEmail = useCallback((question: IChessQuestion): void => {
+        const subject = `Re: ${question.topic || 'Consulta recibida a través de la web'}`
+
+        const body = ['Hola,', '', 'En respuesta a tu consulta:', '', `"${question.message}"`, '', 'Un saludo.'].join('\n')
+
+        const mailtoUrl = `mailto:${encodeURIComponent(question.email)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+
+        window.location.href = mailtoUrl
+    }, [])
 
     // -------------------------------------------------------------------------
     // Sincronizar los datos recibidos del componente padre
@@ -643,9 +651,33 @@ const ChessQuestionsTable = ({ data: initialData }: ChessQuestionsTableProps): R
                         </div>
                     )
                 }
+            },
+            {
+                id: 'replyButton',
+                Header: 'Contestar',
+                accessor: 'email',
+                Cell: ({ row }: CellProps<IChessQuestion>) => {
+                    const question = row.original
+
+                    return (
+                        <div className="d-flex w-100">
+                            <Button
+                                className="w-100"
+                                variant="primary"
+                                onClick={() => {
+                                    handleReplyByEmail(question)
+                                }}
+                                title={`Contestar a ${question.email}`}
+                                aria-label={`Contestar por email a ${question.email}`}
+                            >
+                                <BsEnvelope size={20} />
+                            </Button>
+                        </div>
+                    )
+                }
             }
         ],
-        [changeSeenState, changeArchivedState, handleDeleteButton, loadingSeenRows, loadingArchivedRows, deletingRows]
+        [changeSeenState, changeArchivedState, handleDeleteButton, handleReplyByEmail, loadingSeenRows, loadingArchivedRows, deletingRows]
     )
 
     // -------------------------------------------------------------------------
@@ -893,6 +925,16 @@ const ChessQuestionsTable = ({ data: initialData }: ChessQuestionsTableProps): R
                                             title="Borrar pregunta"
                                         >
                                             {isDeleting ? <Spinner animation="border" size="sm" /> : <BsTrash3 size={21} />}
+                                        </Button>
+                                        <Button
+                                            variant="primary"
+                                            onClick={() => {
+                                                handleReplyByEmail(question)
+                                            }}
+                                            aria-label={`Contestar por email a ${question.email}`}
+                                            title="Contestar por email"
+                                        >
+                                            <BsEnvelope size={21} />
                                         </Button>
                                     </QuestionCardActions>
                                 </QuestionCard>
