@@ -31,6 +31,8 @@ export function renderUserRoles(value: UserRole[]): string {
                     return 'SOCIO'
                 case UserRole.SOCIO_CANDIDATO:
                     return 'CANDIDATO'
+                case UserRole.VOCAL:
+                    return 'VOCAL'
                 default:
                     return 'NO CONOCIDO'
             }
