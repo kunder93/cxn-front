@@ -74,7 +74,8 @@ export enum ProfileSection {
     LeaguePage = 'LeaguePage',
     ClubFeesPage = 'ClubFeesPage',
     EmailSenderPage = 'EmailSenderPage',
-    KidsClassConfigPage = 'KidsClassConfigPage'
+    KidsClassConfigPage = 'KidsClassConfigPage',
+    DirectorsPublicInfo = 'DirectorsPublicInfo'
 }
 
 interface SidebarProps {

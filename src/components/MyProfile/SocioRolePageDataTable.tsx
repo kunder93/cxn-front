@@ -3,7 +3,7 @@ import { Button, Container } from 'react-bootstrap'
 import styled from 'styled-components'
 import SectionRow from './ChangePassword/SectionRow'
 import ChangeEmailModal from './ChangeEmail/ChangeEmailModal'
-import { UserProfile } from 'store/types/userTypes'
+import { UserProfile, UserRole } from 'store/types/userTypes'
 import { renderGenderValues, renderKindMember, renderUserRoles } from '../../utility/userUtilities'
 import UnsubscribeMemberModal from './UnsubscribeMember/UnsubscribeMemberModal'
 import ChangePasswordModal from './ChangePassword/ChangePasswordModal'
@@ -12,6 +12,7 @@ import PersonalImageButtonChanger from './PersonalImageButtonChanger'
 import { useAppSelector } from '../../store/hooks'
 import { BsPersonBoundingBox } from 'react-icons/bs'
 import PaymentsManagerModal from './Payments/PaymentsManagerModal'
+import BoardMemberFormModal from './BoardMember/BoardMemberFormModal'
 
 const StyledContainer = styled(Container)`
     display: flex;
@@ -210,6 +211,8 @@ const SocioRolePageDataTable = (): React.JSX.Element => {
         profileImageSrc = 'User/ProfileImagesExample/NoProfileImage.avif'
     }
 
+    const isBoardMember = userProfile.userRoles.some((role) => [UserRole.VOCAL, UserRole.PRESIDENTE, UserRole.SECRETARIO, UserRole.TESORERO].includes(role))
+
     return (
         <StyledContainer id="My profile page container">
             <LeftColumn>
@@ -225,7 +228,6 @@ const SocioRolePageDataTable = (): React.JSX.Element => {
                     <SectionRow label="Rol del socio" value={renderUserRoles(userProfile.userRoles)} />
                 </ProfileDataContainer>
             </LeftColumn>
-
             <RightColumn>
                 <ProfileImageContainer>
                     {isInitialProfileImage ? (
@@ -271,10 +273,19 @@ const SocioRolePageDataTable = (): React.JSX.Element => {
                         >
                             Sección de pagos
                         </Button>
+                        {isBoardMember && (
+                            <Button
+                                onClick={() => {
+                                    openModal('boardMember')
+                                }}
+                                variant="secondary"
+                            >
+                                Info pública de directivo
+                            </Button>
+                        )}
                     </ButtonRow>
                 </ProfileActionButtonsContainer>
             </RightColumn>
-
             <ChangeEmailModal
                 show={modalType === 'email'}
                 onHide={closeModal}
@@ -307,6 +318,11 @@ const SocioRolePageDataTable = (): React.JSX.Element => {
                 firstsurname={userProfile.firstSurname}
                 secondsurname={userProfile.secondSurname}
             />
+            <BoardMemberFormModal
+                show={modalType === 'boardMember'}
+                onHide={closeModal}
+                userFullName={`${userProfile.name} ${userProfile.firstSurname} ${userProfile.secondSurname}`.trim()}
+            />{' '}
         </StyledContainer>
     )
 }

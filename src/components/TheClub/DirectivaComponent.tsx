@@ -1,109 +1,144 @@
-import React from 'react'
-import { Card, Container } from 'react-bootstrap'
+import React, { useEffect, useState } from 'react'
+import axios from 'axios'
+import { Alert, Card, Container, Spinner } from 'react-bootstrap'
 import styled from 'styled-components'
 
-/**
- * Styled Card component with custom width, alignment, and border styles.
- */
+import { BOARD_OF_DIRECTORS_URL } from 'resources/server_urls'
+
+interface IBoardMember {
+    fullName: string
+    description: string | null
+    image: string | null
+}
+
+interface IBoardOfDirectors {
+    presidente: IBoardMember | null
+    secretario: IBoardMember | null
+    tesorero: IBoardMember | null
+    vocales: IBoardMember[]
+}
+
+const DEFAULT_IMAGE = '/TheClub/maleGenericProfile.avif'
+
 const CardStyled = styled(Card)`
-    width: 200px;
+    width: 250px;
     justify-self: center;
-    border-radius: 0% !important;
+    border-radius: 0 !important;
     border: 1px solid #695839 !important;
+    overflow: hidden;
 `
 
-/**
- * Styled Container component using CSS Grid layout.
- * The grid adapts to screen size with responsive design breakpoints.
- */
 const ContainerStyled = styled(Container)`
     display: grid;
-    grid-template-columns: auto auto auto;
-    grid-template-rows: auto auto;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 20px;
-    @media only screen and (max-width: 1250px) {
-        grid-template-columns: auto auto;
 
-        @media only screen and (max-width: 850px) {
-            grid-template-columns: auto;
-        }
+    @media only screen and (max-width: 1250px) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @media only screen and (max-width: 850px) {
+        grid-template-columns: 1fr;
     }
 `
 
-/**
- * Styled component for images inside the Card.
- * Ensures the image fits properly and doesn't stretch.
- */
 const PersonImage = styled(Card.Img)`
-    height: 200px;
-    object-fit: cover; /* Prevents image from stretching */
-    border-radius: 0% !important;
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 0 !important;
 `
 
-/**
- * Styled component for card titles with custom font size and weight.
- */
 const CardTitle = styled.h3`
     font-size: 130%;
     font-weight: bold;
+    margin-bottom: 0;
 `
 
-/**
- * Props for the DirectivaCard component.
- * @typedef {Object} DirectivaCardProps
- * @property {string} title - The role/title of the person in the directive.
- * @property {string} person - The name of the person.
- * @property {string} imageSrc - The source path for the person's image.
- * @property {string} imageAlt - The alt text for the person's image.
- */
+const PersonDescription = styled(Card.Text)`
+    margin-top: 10px;
+    margin-bottom: 0;
+    white-space: pre-wrap;
+`
+
 interface DirectivaCardProps {
     title: string
-    person: string
-    imageSrc: string
-    imageAlt: string
+    member: IBoardMember | null
 }
 
-/**
- * DirectivaCard component represents a single card for a directive member.
- * Displays their role, name, and image.
- *
- * @param {DirectivaCardProps} props - The props for the component.
- * @returns {React.JSX.Element} The rendered card component for a directive member.
- */
-const DirectivaCard: React.FC<DirectivaCardProps> = ({ title, person, imageSrc, imageAlt }) => (
+const DirectivaCard: React.FC<DirectivaCardProps> = ({ title, member }) => (
     <CardStyled>
-        <Card.Header style={{ backgroundColor: '#9e9e9e ', borderRadius: '0%' }}>
+        <Card.Header style={{ backgroundColor: '#9e9e9e' }}>
             <CardTitle>{title}</CardTitle>
         </Card.Header>
-        <PersonImage src={imageSrc} alt={imageAlt} />
+
+        <PersonImage src={member?.image ?? DEFAULT_IMAGE} alt={member ? `${title}: ${member.fullName}` : `${title} sin asignar`} />
         <Card.Body style={{ backgroundColor: 'grey' }}>
-            <Card.Title style={{ fontWeight: 'bold' }}>{person}</Card.Title>
+            <Card.Title style={{ fontWeight: 'bold' }}>{member?.fullName ?? 'Información no disponible'}</Card.Title>
+            {member?.description && <PersonDescription>{member.description}</PersonDescription>}
         </Card.Body>
     </CardStyled>
 )
 
-/**
- * DirectivaComponent is a container component that renders a list of DirectivaCard components.
- * It displays the directive team of the club using a responsive grid layout.
- *
- * @returns {React.JSX.Element} The container with all directive members' cards.
- */
 const DirectivaComponent: React.FC = () => {
-    // Data for directive members including title, name, and image details
-    const directivaData: { title: string; person: string; imageSrc: string; imageAlt: string }[] = [
-        { title: 'Presidente', person: 'Juan Manuel Caneiro Couto', imageSrc: '/TheClub/JuanCaneiro.avif', imageAlt: 'Presidente Juan Manuel Caneiro Couto' },
-        { title: 'Secretario', person: 'Pablo Fernández López', imageSrc: '/TheClub/PabloFernandez.avif', imageAlt: 'Secretario Pablo Fernández López' },
-        { title: 'Tesorero', person: 'David Roca', imageSrc: '/TheClub/DavidRoca.avif', imageAlt: 'Tesorero David Roca' },
-        { title: 'Vicepresidenta', person: 'Luisa', imageSrc: '/TheClub/Luisa.avif', imageAlt: 'Vicepresidenta Luisa' },
-        { title: 'Vocal', person: 'Almudena', imageSrc: '/TheClub/femaleGenericProfile.avif', imageAlt: 'Vocal Almudena' },
-        { title: 'Vocal', person: 'Raul', imageSrc: '/TheClub/maleGenericProfile.avif', imageAlt: 'Vocal Raul' },
-        { title: 'Vocal', person: 'Santiago Paz Pérez', imageSrc: '/TheClub/maleGenericProfile.avif', imageAlt: 'Vocal Santiago Paz Pérez' }
+    const [directiva, setDirectiva] = useState<IBoardOfDirectors | null>(null)
+    const [loading, setLoading] = useState<boolean>(true)
+    const [error, setError] = useState<boolean>(false)
+
+    useEffect(() => {
+        const getBoardOfDirectors = async (): Promise<void> => {
+            try {
+                setLoading(true)
+                setError(false)
+
+                const response = await axios.get<IBoardOfDirectors>(BOARD_OF_DIRECTORS_URL)
+
+                setDirectiva(response.data)
+            } catch (exception) {
+                console.error('Error retrieving board of directors:', exception)
+                setError(true)
+            } finally {
+                setLoading(false)
+            }
+        }
+
+        void getBoardOfDirectors()
+    }, [])
+
+    if (loading) {
+        return (
+            <Container className="text-center py-4">
+                <Spinner animation="border" role="status">
+                    <span className="visually-hidden">Cargando directiva...</span>
+                </Spinner>
+            </Container>
+        )
+    }
+
+    if (error || !directiva) {
+        return (
+            <Container className="py-4">
+                <Alert variant="danger">No ha sido posible recuperar la información de la junta directiva.</Alert>
+            </Container>
+        )
+    }
+
+    const directivaData: { title: string; member: IBoardMember | null }[] = [
+        { title: 'Presidente', member: directiva.presidente },
+        { title: 'Secretario', member: directiva.secretario },
+        { title: 'Tesorero', member: directiva.tesorero },
+        ...directiva.vocales.map((member) => ({
+            title: 'Vocal',
+            member
+        }))
     ]
 
     return (
         <ContainerStyled>
-            {directivaData.map((item, index) => (
-                <DirectivaCard key={index} title={item.title} person={item.person} imageSrc={item.imageSrc} imageAlt={item.imageAlt} />
+            {directivaData.map(({ title, member }, index) => (
+                <DirectivaCard key={`${title}-${String(index)}`} title={title} member={member} />
             ))}
         </ContainerStyled>
     )
