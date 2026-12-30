@@ -23,6 +23,7 @@ import ChessLeaguePage from './ChessLeaguePage'
 import ClubFeesPage from './ClubFeesPage'
 import EmailSenderPage from './EmailSenderPage'
 import KidsClassConfigPage from './KidsClassConfigPage'
+import DirectorsPublicInfoPage from './DirectorsPublicInfoPage'
 
 const MainPageContainer = styled.div`
     width: 100%;
@@ -116,7 +117,8 @@ const sectionComponents: Record<ProfileSection, React.FC<{ changePage: (section:
     [ProfileSection.LeaguePage]: ChessLeaguePage,
     [ProfileSection.ClubFeesPage]: ClubFeesPage,
     [ProfileSection.EmailSenderPage]: EmailSenderPage,
-    [ProfileSection.KidsClassConfigPage]: KidsClassConfigPage
+    [ProfileSection.KidsClassConfigPage]: KidsClassConfigPage,
+    [ProfileSection.DirectorsPublicInfo]: DirectorsPublicInfoPage
 }
 
 const ProfilePage = (): React.JSX.Element => {

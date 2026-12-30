@@ -57,9 +57,6 @@ const KidsClassConfigPage = (): React.JSX.Element => {
 
     const fileInputRef = useRef<HTMLInputElement>(null)
 
-    const [metadataRetry, setMetadataRetry] = useState(0)
-    const [fileRetry, setFileRetry] = useState(0)
-
     /**
      * Determines whether an error should trigger an automatic retry.
      *
@@ -158,7 +155,7 @@ const KidsClassConfigPage = (): React.JSX.Element => {
         return () => {
             controller.abort()
         }
-    }, [userJwt, metadataRetry, metadataRequestKey])
+    }, [userJwt, metadataRequestKey])
 
     /**
      * Automatically retries metadata requests.
@@ -246,7 +243,7 @@ const KidsClassConfigPage = (): React.JSX.Element => {
                 URL.revokeObjectURL(objectUrl)
             }
         }
-    }, [poster, userJwt, fileRetry, fileRequestKey])
+    }, [poster, userJwt, fileRequestKey])
 
     /**
      * Automatically retries file download.

@@ -106,3 +106,5 @@ export const ORGANIZATION_FEES_URL = ORGANIZATION_SETTINGS_URL + '/fees'
 export const ORGANIZATION_NOTIFICATION_EMAILS_URL = BASE_URL + 'api/organizationNotificationEmails'
 
 export const CLASS_POSTER_URL = BASE_URL + 'api/classes/poster'
+
+export const BOARD_OF_DIRECTORS_URL = BASE_URL + 'api/boardOfDirectors'

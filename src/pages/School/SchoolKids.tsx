@@ -228,8 +228,9 @@ const SchoolKids = (): React.JSX.Element => {
             })
 
             // Utilizamos el Content-Type real devuelto por el backend.
-            const contentType = response.headers['content-type'] || response.data.type
+            const headerContentType = response.headers['content-type']
 
+            const contentType = typeof headerContentType === 'string' ? headerContentType : response.data.type
             if (!contentType || contentType === 'application/octet-stream') {
                 throw new Error('El servidor no ha proporcionado un tipo de archivo válido.')
             }

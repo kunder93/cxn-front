@@ -37,14 +37,15 @@ const sections: ProfileMenuSection[] = [
         title: 'Configuración del club',
         buttons: [
             { section: ProfileSection.ClubFeesPage, text: 'Cuotas', buttonIndex: 8 },
-            { section: ProfileSection.EmailSenderPage, text: 'Notificaciones Correo', buttonIndex: 9 }
+            { section: ProfileSection.EmailSenderPage, text: 'Notificaciones Correo', buttonIndex: 9 },
+            { section: ProfileSection.DirectorsPublicInfo, text: 'Información publica de Directiva', buttonIndex: 10 }
         ]
     },
     {
         key: '3',
         icon: <BsBookHalf size="3rem" />,
         title: 'Configuración de las clases',
-        buttons: [{ section: ProfileSection.KidsClassConfigPage, text: 'Clases de niños', buttonIndex: 10 }]
+        buttons: [{ section: ProfileSection.KidsClassConfigPage, text: 'Clases de niños', buttonIndex: 11 }]
     }
 ]
 
