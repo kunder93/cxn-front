@@ -1,13 +1,14 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit'
 import { KindMember, UserProfile, UserProfileImage, UserRole, UserState } from '../../../store/types/userTypes'
 import { FederateState } from 'components/UserProfiles/ChessProfileFederate/Hooks/getFederateState'
+import { getStoredJwt } from 'store/jwtStorage'
 
 const initialState: UserState = {
-    jwt: '',
+    jwt: getStoredJwt(),
     profileImage: {
-        imageExtension: '', // New field for image extension
-        stored: false, // New field for storage status
-        url: '' // New field for image URL
+        imageExtension: '',
+        stored: false,
+        url: ''
     },
     userProfile: {
         dni: '',
@@ -17,10 +18,9 @@ const initialState: UserState = {
         gender: '',
         email: '',
         birthDate: new Date().toISOString(),
-        userRoles: [] as UserRole[], // Inicializamos como un array vacío de roles
-        kindMember: KindMember.SOCIO_NUMERO, // Valor predeterminado para kindMember
+        userRoles: [] as UserRole[],
+        kindMember: KindMember.SOCIO_NUMERO,
         userAddress: {
-            // Dirección del usuario
             postalCode: 0,
             apartmentNumber: 0,
             building: '',
@@ -32,7 +32,7 @@ const initialState: UserState = {
         assignedTeamName: null,
         preferredTeamName: null,
         federateState: FederateState.NO_FEDERATE,
-        unsubscribeDate: null // Fecha de baja, inicialmente nula
+        unsubscribeDate: null
     }
 }
 
@@ -58,10 +58,10 @@ const userSlice = createSlice({
 
         // PROFILE IMAGE ACTIONS
         setProfileImage: (state, action: PayloadAction<UserProfileImage>) => {
-            state.profileImage = action.payload // Set profile image
+            state.profileImage = action.payload
         },
         removeProfileImage: (state) => {
-            state.profileImage = initialState.profileImage // Reset profile image
+            state.profileImage = initialState.profileImage
         },
         setAssignedTeamName: (state, action: PayloadAction<string | null>) => {
             state.userProfile.assignedTeamName = action.payload

@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Dropdown, Nav } from 'react-bootstrap'
 import { BsPersonCircle } from 'react-icons/bs'
 import { useAppDispatch, useAppSelector } from '../../store/hooks'
-import { removeJwt, removeUserProfile } from '../../store/slices/user'
+import { removeJwt, removeProfileImage, removeUserProfile } from '../../store/slices/user'
 import { ROUTES } from '../../resources/routes-constants'
 import { Link, useNavigate } from 'react-router-dom'
 import styled from 'styled-components'
@@ -115,15 +115,11 @@ const UserLoggedHeaderNavBar = (): React.JSX.Element => {
     const profileImage = useAppSelector((state) => state.users.profileImage) // Fetch profile image separately
     const userProfile: UserProfile = useAppSelector((state) => state.users.userProfile)
 
-    const logoutHandler = async () => {
-        try {
-            dispatch(removeJwt())
-            dispatch(removeUserProfile())
-            await navigate(ROUTES.HOMEPAGE_ROUTE)
-        } catch (error) {
-            console.error('Logout failed:', error)
-            // Consider showing an error notification to the user
-        }
+    const logoutHandler = (): void => {
+        dispatch(removeJwt())
+        dispatch(removeUserProfile())
+        dispatch(removeProfileImage())
+        void navigate(ROUTES.HOMEPAGE_ROUTE)
     }
 
     const isInitialProfileImage = profileImage.url === '' && !profileImage.stored
@@ -157,7 +153,7 @@ const UserLoggedHeaderNavBar = (): React.JSX.Element => {
                     </Dropdown.Item>
                     <Dropdown.Item
                         onClick={() => {
-                            void logoutHandler()
+                            logoutHandler()
                         }}
                     >
                         Salir
