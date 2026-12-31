@@ -66,7 +66,7 @@ const extractUsers = (responseData: unknown): UserProfile[] | null => {
 
     return data.usersList
 }
-const getUserFullName = (user: UserProfile): string => `${user.name} ${user.firstSurname} ${user.secondSurname ?? ''}`.trim()
+const getUserFullName = (user: UserProfile): string => `${user.name} ${user.firstSurname} ${user.secondSurname}`.trim()
 
 const getBoardRoles = (user: UserProfile): UserRole[] => user.userRoles.filter((role): role is UserRole => BOARD_ROLES.includes(role))
 
@@ -226,9 +226,7 @@ const DirectorsPublicInfoPage = (): React.JSX.Element => {
                 </StyledTable>
             )}
 
-            {selectedUser && (
-                <BoardMemberFormModal show={true} onHide={handleCloseModal} userFullName={getUserFullName(selectedUser)} userDni={selectedUser.dni} />
-            )}
+            {selectedUser && <BoardMemberFormModal show={true} onHide={handleCloseModal} userFullName={getUserFullName(selectedUser)} />}
         </PageContainer>
     )
 }

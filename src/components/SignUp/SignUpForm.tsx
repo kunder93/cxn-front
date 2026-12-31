@@ -1,5 +1,5 @@
 import { Formik, Form, FormikProps } from 'formik'
-import { Accordion } from 'react-bootstrap'
+import { Accordion, Alert, Spinner } from 'react-bootstrap'
 import styled from 'styled-components'
 import { SignUpFormValidationSchema } from '../../pages/validation/FormValidationSchemas'
 import SignUpFormFirstStep from './FormSteps/SignUpFormFirstStep'
@@ -11,6 +11,7 @@ import { FormSteps, SignUpFormValues } from './SignUpFormTypes'
 import useFormSubmit from './CustomHooks/useFormSubmit'
 import useFormSteps from './CustomHooks/useFormSteps'
 import { FormStyledContainer } from '../../components/SignUpSingInCommonStyles'
+import useOrganizationFees from './CustomHooks/useOrganizationFees'
 
 const StyledFormWrapper = styled(FormStyledContainer)`
     width: 100%;
@@ -57,16 +58,7 @@ const StyledAccordion = styled(Accordion)`
     }
 `
 
-const MEMBERSHIP_NOTES: readonly string[] = [
-    // Ajusta aquí las cuotas y condiciones vigentes de la temporada actual
-    'Cuota general de socio: 40 €/año (mayores de 18 años).',
-    'Cuota juvenil: 20 €/año (menores de 18 años).',
-    'Dependientes económicamente de un socio de número: 0 €.',
-    'Puedes fraccionar el pago de forma mensual.',
-    'Ficha federativa (para jugar competiciones oficiales y sumar ELO autonómico/nacional): 15 € a partir de 14 años y 0 € para menores de 14.'
-]
-
-const initialValues: SignUpFormValues = {
+const INITIAL_VALUES: SignUpFormValues = {
     email: '',
     name: '',
     dni: '',
@@ -90,9 +82,15 @@ const initialValues: SignUpFormValues = {
     confidencialityTerms: false
 }
 
+const currencyFormatter = new Intl.NumberFormat('es-ES', {
+    style: 'currency',
+    currency: 'EUR'
+})
+
 const SignUpForm = (): React.JSX.Element => {
     const { step, nextStep, previousStep } = useFormSteps(FormSteps.FirstStep)
     const handleSubmit = useFormSubmit()
+    const { fees, isLoading, error } = useOrganizationFees()
 
     const renderStepComponent = (formikProps: FormikProps<SignUpFormValues>): React.JSX.Element | null => {
         switch (step) {
@@ -115,15 +113,40 @@ const SignUpForm = (): React.JSX.Element => {
             <StyledAccordion>
                 <Accordion.Item eventKey="0">
                     <Accordion.Header>Información de cuotas y ficha federativa</Accordion.Header>
+
                     <Accordion.Body>
-                        {MEMBERSHIP_NOTES.map((note) => (
-                            <p key={note}>{note}</p>
-                        ))}
+                        {isLoading && (
+                            <div className="d-flex align-items-center gap-2">
+                                <Spinner animation="border" size="sm" />
+                                <span>Cargando información de cuotas...</span>
+                            </div>
+                        )}
+
+                        {!isLoading && error && (
+                            <Alert variant="danger" className="mb-0">
+                                {error}
+                            </Alert>
+                        )}
+
+                        {!isLoading && fees && (
+                            <>
+                                <p>Cuota anual de socio: {currencyFormatter.format(fees.membershipFee)}.</p>
+
+                                <p>Cuota anual de socio candidato(menor de 18): {currencyFormatter.format(fees.candidateMembershipFee)}.</p>
+
+                                <p>Los familiares que dependan económicamente de un socio de número podrán hacerse socios sin coste de cuota anual (0 €).</p>
+
+                                <p>
+                                    La ficha federativa es gratuita para menores de 14 años. Para el resto, el coste es de{' '}
+                                    {currencyFormatter.format(fees.federationFee)}.
+                                </p>
+                            </>
+                        )}
                     </Accordion.Body>
                 </Accordion.Item>
             </StyledAccordion>
             <Formik
-                initialValues={initialValues}
+                initialValues={INITIAL_VALUES}
                 onSubmit={handleSubmit}
                 validationSchema={SignUpFormValidationSchema}
                 validateOnChange
