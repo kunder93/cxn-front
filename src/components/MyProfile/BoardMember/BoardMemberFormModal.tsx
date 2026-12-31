@@ -25,12 +25,70 @@ interface BoardMemberFormModalProps {
     userFullName: string
 }
 
+const StyledModal = styled(Modal)`
+    .modal-dialog {
+        max-width: 650px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .modal-content {
+        max-height: calc(100vh - 2rem);
+        border: none;
+        border-radius: 12px;
+        overflow: hidden;
+    }
+
+    .modal-header {
+        padding: 1.25rem 1.5rem;
+        border-bottom: 1px solid #e9ecef;
+    }
+
+    .modal-title {
+        font-size: 1.2rem;
+        font-weight: 600;
+    }
+
+    .modal-body {
+        padding: 1.5rem;
+        overflow-y: auto;
+    }
+
+    .modal-footer {
+        border-top: 1px solid #e9ecef;
+    }
+
+    @media (max-width: 576px) {
+        .modal-dialog {
+            margin: 0.5rem;
+        }
+
+        .modal-content {
+            max-height: calc(100vh - 1rem);
+        }
+
+        .modal-header {
+            padding: 1rem;
+        }
+
+        .modal-title {
+            font-size: 1.05rem;
+        }
+
+        .modal-body {
+            padding: 1rem;
+        }
+    }
+`
+
 const PreviewContainer = styled.div`
     display: flex;
     justify-content: center;
     align-items: center;
     width: 100%;
-    margin-bottom: 1em;
+    max-height: 260px;
+    min-height: 120px;
+    margin-bottom: 1rem;
     background-color: #f5f5f5;
     border-radius: 8px;
     overflow: hidden;
@@ -38,9 +96,41 @@ const PreviewContainer = styled.div`
     img {
         display: block;
         width: 100%;
-        aspect-ratio: 4 / 3;
-        object-fit: cover;
+        max-height: 260px;
+        object-fit: contain;
         object-position: center;
+    }
+
+    @media (max-width: 576px) {
+        max-height: 200px;
+        min-height: 100px;
+
+        img {
+            max-height: 200px;
+        }
+    }
+`
+
+const FormDescription = styled.p`
+    color: #6c757d;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    margin-bottom: 1.25rem;
+`
+
+const FormActions = styled.div`
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+
+    @media (max-width: 576px) {
+        flex-direction: column-reverse;
+
+        button {
+            width: 100%;
+            min-height: 42px;
+        }
     }
 `
 
@@ -266,6 +356,10 @@ const BoardMemberFormModal = ({ show, onHide, userFullName }: BoardMemberFormMod
     }
 
     const handleClose = (): void => {
+        if (saving) {
+            return
+        }
+
         setSelectedImage(null)
         setError(null)
         setSuccess(false)
@@ -275,7 +369,7 @@ const BoardMemberFormModal = ({ show, onHide, userFullName }: BoardMemberFormMod
     const previewImage = selectedImageUrl ?? (member?.image ? `${member.image}${member.image.includes('?') ? '&' : '?'}v=${String(imageVersion)}` : null)
 
     return (
-        <Modal show={show} onHide={handleClose} centered size="lg" backdrop={saving ? 'static' : true}>
+        <StyledModal show={show} onHide={handleClose} centered backdrop={saving ? 'static' : true}>
             <Modal.Header closeButton={!saving}>
                 <Modal.Title>Información pública de directivo</Modal.Title>
             </Modal.Header>
@@ -290,11 +384,14 @@ const BoardMemberFormModal = ({ show, onHide, userFullName }: BoardMemberFormMod
                     <Alert variant="danger">{error}</Alert>
                 ) : member ? (
                     <>
-                        <p>Desde aquí puedes consultar y actualizar la descripción y la imagen que se muestran en la sección pública de la junta directiva.</p>
+                        <FormDescription>
+                            Desde aquí puedes consultar y actualizar la descripción y la imagen que se muestran en la sección pública de la junta directiva.
+                        </FormDescription>
 
                         <Form onSubmit={(event) => void handleSave(event)}>
                             <Form.Group className="mb-3">
                                 <Form.Label>Nombre</Form.Label>
+
                                 <Form.Control type="text" value={member.fullName} disabled />
                             </Form.Group>
 
@@ -336,7 +433,7 @@ const BoardMemberFormModal = ({ show, onHide, userFullName }: BoardMemberFormMod
 
                             {success && <Alert variant="success">Tu información pública se ha actualizado correctamente.</Alert>}
 
-                            <div className="d-flex justify-content-end gap-2">
+                            <FormActions>
                                 <Button variant="secondary" onClick={handleClose} disabled={saving}>
                                     Cerrar
                                 </Button>
@@ -351,12 +448,12 @@ const BoardMemberFormModal = ({ show, onHide, userFullName }: BoardMemberFormMod
                                         'Guardar cambios'
                                     )}
                                 </Button>
-                            </div>
+                            </FormActions>
                         </Form>
                     </>
                 ) : null}
             </Modal.Body>
-        </Modal>
+        </StyledModal>
     )
 }
 
