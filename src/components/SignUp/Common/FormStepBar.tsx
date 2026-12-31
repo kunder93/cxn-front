@@ -1,10 +1,14 @@
-import React from 'react'
 import { Container, ProgressBar } from 'react-bootstrap'
 import { FormSteps } from '../SignUpFormTypes'
 import { ProgressBarIconsContainer } from '../SignUpFormStyles'
 import { Bs1Circle, Bs1CircleFill, Bs2Circle, Bs2CircleFill, Bs3Circle, Bs3CircleFill, Bs4Circle, Bs4CircleFill } from 'react-icons/bs'
+import { Fragment } from 'react'
 
-const FormStepBar: React.FC<{ step: FormSteps }> = ({ step }) => {
+interface FormStepBarProps {
+    step: FormSteps
+}
+
+const FormStepBar = ({ step }: FormStepBarProps): React.JSX.Element => {
     const stepProgress = {
         [FormSteps.FirstStep]: 10,
         [FormSteps.SecondStep]: 33,
@@ -25,21 +29,10 @@ const FormStepBar: React.FC<{ step: FormSteps }> = ({ step }) => {
         <Container>
             <ProgressBarIconsContainer>
                 {icons.map((icon) => (
-                    <React.Fragment key={icon.step}>{step === icon.step ? icon.filled : icon.regular}</React.Fragment>
+                    <Fragment key={icon.step}>{step === icon.step ? icon.filled : icon.regular}</Fragment>
                 ))}
             </ProgressBarIconsContainer>
-            <ProgressBar
-                now={stepProgress[step]}
-                min={0}
-                max={100}
-                role="progress"
-                aria-label={`Progreso paso ${step.toString()} de 4`}
-                aria-labelledby={`Progreso paso ${step.toString()} de 4`}
-                visuallyHidden={false}
-                striped
-                animated
-                tabIndex={0}
-            />
+            <ProgressBar now={stepProgress[step]} min={0} max={100} aria-label={`Progreso del formulario: paso ${step.toString()} de 4`} striped animated />
         </Container>
     )
 }

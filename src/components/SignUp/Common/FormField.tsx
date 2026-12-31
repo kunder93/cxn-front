@@ -1,12 +1,13 @@
-import { ErrorMessage, Field, FormikProps } from 'formik'
 import React from 'react'
-import { SignUpFormValues } from '../SignUpFormTypes'
+import { ErrorMessage, Field, FormikProps } from 'formik'
 import { Col, Row, Form as BootstrapForm } from 'react-bootstrap'
 import styled from 'styled-components'
 
+import { SignUpFormValues } from '../SignUpFormTypes'
+
 const FormRow = styled(Row)`
+    margin-top: 1em;
     margin-bottom: 1em;
-    margin-top: 1em !important;
 `
 
 interface FormFieldProps {
@@ -16,42 +17,48 @@ interface FormFieldProps {
     label: string
     placeholder: string
     formikProps: FormikProps<SignUpFormValues>
+    autoComplete?: string
+    required?: boolean
 }
 
-interface FieldWrapperProps {
-    children: React.ReactNode
-}
+const FormField: React.FC<FormFieldProps> = React.memo(({ id, name, type, label, placeholder, formikProps, autoComplete, required = true }) => {
+    const hasError = Boolean(formikProps.errors[name] && formikProps.touched[name])
 
-const FieldWrapper: React.FC<FieldWrapperProps> = ({ children }) => (
-    <Row>
-        <Col>{children}</Col>
-    </Row>
-)
+    return (
+        <FormRow>
+            <Col xs={12}>
+                <BootstrapForm.Label htmlFor={id}>
+                    {label}
+                    {required && <span aria-hidden="true"> *</span>}
+                </BootstrapForm.Label>
 
-/**
- * Form Field component.
- *
- * Memorize component avoid useless renders while props doesnt change.
- */
-const FormField: React.FC<FormFieldProps> = React.memo(({ id, name, type, label, placeholder, formikProps }) => (
-    <FormRow>
-        <FieldWrapper>
-            <BootstrapForm.Label htmlFor={id}>{label}</BootstrapForm.Label>
-            <Field
-                as={BootstrapForm.Control}
-                id={id}
-                name={name}
-                type={type}
-                placeholder={placeholder}
-                autoComplete="new-password"
-                aria-required="true"
-                className={formikProps.errors[name] && formikProps.touched[name] ? 'is-invalid' : ''}
-            />
-        </FieldWrapper>
-        <FieldWrapper>
-            <ErrorMessage name={name} component="div" className="invalid-feedback d-block"></ErrorMessage>
-        </FieldWrapper>
-    </FormRow>
-))
+                <Field
+                    as={BootstrapForm.Control}
+                    id={id}
+                    name={name}
+                    type={type}
+                    placeholder={placeholder}
+                    autoComplete={autoComplete}
+                    required={required}
+                    aria-required={required}
+                    aria-invalid={hasError}
+                    aria-describedby={hasError ? `${id}-error` : undefined}
+                    className={hasError ? 'is-invalid' : ''}
+                />
+
+                <ErrorMessage
+                    name={name}
+                    render={(message) => (
+                        <div id={`${id}-error`} className="invalid-feedback d-block">
+                            {message}
+                        </div>
+                    )}
+                />
+            </Col>
+        </FormRow>
+    )
+})
+
+FormField.displayName = 'FormField'
 
 export default FormField

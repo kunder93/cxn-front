@@ -132,8 +132,7 @@ const SignUpForm = (): React.JSX.Element => {
                             <>
                                 <p>Cuota anual de socio: {currencyFormatter.format(fees.membershipFee)}.</p>
 
-                                <p>Cuota anual de socio candidato(menor de 18): {currencyFormatter.format(fees.candidateMembershipFee)}.</p>
-
+                                <p>Cuota anual de socio candidato (menores de 18 años): {currencyFormatter.format(fees.candidateMembershipFee)}.</p>
                                 <p>Los familiares que dependan económicamente de un socio de número podrán hacerse socios sin coste de cuota anual (0 €).</p>
 
                                 <p>

@@ -1,60 +1,72 @@
+import React from 'react'
 import { ErrorMessage, Field, FormikProps } from 'formik'
-import { Button, Col, Row } from 'react-bootstrap'
-import BootstrapForm from 'react-bootstrap/Form'
+import { Button, Col, Row, Form as BootstrapForm } from 'react-bootstrap'
 import styled from 'styled-components'
-import { SignUpFormValues } from '../SignUpFormTypes'
-import FormField from '../Common/FormField'
+
 import { ButtonRow } from '../../SignUpSingInCommonStyles'
+import { SignUpFormValues, SignUpFormStepProps } from '../SignUpFormTypes'
+import FormField from '../Common/FormField'
 import { ResponsiveMainContainer } from './Styles/FormStepsCommonStyles'
 
 const FormRowFieldDateGender = styled(Row)`
-    margin-bottom: 2em;
+    margin-bottom: 1.5rem;
+    row-gap: 1rem;
 `
 
 const DependentFamilyContainer = styled.div`
-    margin-bottom: 2em;
-    padding: 1em;
+    margin-bottom: 1.5rem;
+    padding: 1rem;
     background-color: #f8f9fa;
     border: 1px solid #dee2e6;
     border-radius: 8px;
+    min-width: 0;
+
+    .form-check {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+
+    .form-check-input {
+        flex-shrink: 0;
+        margin-top: 0.25rem;
+    }
+
+    .form-check-label {
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+    }
 `
 
-/**
- * Checks if the Next button for the second step is disabled.
- * @param {FormikProps<SignUpFormValues>} formikProps - The Formik props containing the form state and errors.
- * @returns {boolean} True if the Next button should be disabled; otherwise, false.
- */
+const getLocalDate = (): string => {
+    const date = new Date()
+    const year = date.getFullYear()
+    const month = String(date.getMonth() + 1).padStart(2, '0')
+    const day = String(date.getDate()).padStart(2, '0')
+
+    return `${String(year)}-${month}-${day}`
+}
+
 const isSecondStepNextButtonDisabled = (formikProps: FormikProps<SignUpFormValues>): boolean => {
     const { errors, values } = formikProps
-    const isMissingSponsorName = values.isDependentFamilyMember && (Boolean(errors.dependentSponsorFullName) || !values.dependentSponsorFullName.trim())
 
-    return Boolean(errors.dni ?? errors.name ?? errors.firstSurname ?? errors.secondSurname ?? errors.gender ?? errors.birthDate ?? isMissingSponsorName)
-}
-/**
- * Interface representing the props for the SignUpFormSecondStep component.
- * @interface SecondStepFormData
- * @property {() => void} nextStepFunction - Function to call when proceeding to the next step.
- * @property {() => void} previousStepFunction - Function to call when going back to the previous step.
- * @property {FormikProps<SignUpFormValues>} formikProps - Formik props to manage form state and validation.
- */
-export interface SecondStepFormData {
-    nextStepFunction: () => void
-    previousStepFunction: () => void
-    formikProps: FormikProps<SignUpFormValues>
+    const requiredFields = [values.dni, values.name, values.firstSurname, values.secondSurname, values.gender, values.birthDate]
+
+    const hasEmptyRequiredFields = requiredFields.some((value) => (typeof value === 'string' ? !value.trim() : !value))
+
+    const hasValidationErrors = Boolean(errors.dni || errors.name || errors.firstSurname || errors.secondSurname || errors.gender || errors.birthDate)
+
+    const hasMissingSponsorName = values.isDependentFamilyMember && (!values.dependentSponsorFullName.trim() || Boolean(errors.dependentSponsorFullName))
+
+    return hasEmptyRequiredFields || hasValidationErrors || hasMissingSponsorName
 }
 
-/**
- * Second step of the sign-up form.
- * This component collects user details such as DNI, name, surnames, gender, and birth date.
- *
- * @param {SecondStepFormData} props - The props for the component.
- * @returns {React.JSX.Element} The rendered component.
- */
-const SignUpFormSecondStep = ({ formikProps, nextStepFunction, previousStepFunction }: SecondStepFormData): React.JSX.Element => {
+const SignUpFormSecondStep = ({ formikProps, nextStepFunction, previousStepFunction }: SignUpFormStepProps): React.JSX.Element => {
     const { values, setFieldValue, setFieldTouched } = formikProps
 
-    const handleDependentCheckboxChange = (e: React.ChangeEvent<HTMLInputElement>): void => {
-        const checked = e.target.checked
+    const handleDependentCheckboxChange = (event: React.ChangeEvent<HTMLInputElement>): void => {
+        const checked = event.target.checked
+
         void setFieldValue('isDependentFamilyMember', checked)
 
         if (!checked) {
@@ -65,21 +77,35 @@ const SignUpFormSecondStep = ({ formikProps, nextStepFunction, previousStepFunct
 
     return (
         <ResponsiveMainContainer>
-            <FormField id="dni" name="dni" type="text" label="DNI:" placeholder="12345678Z" formikProps={formikProps} />
-            <FormField id="name" name="name" type="text" label="Nombre:" placeholder="Tu nombre" formikProps={formikProps} />
-            <FormField id="firstSurname" name="firstSurname" type="text" label="Primer apellido:" placeholder="Tu primer apellido" formikProps={formikProps} />
+            <FormField id="dni" name="dni" type="text" label="DNI:" placeholder="12345678Z" autoComplete="off" formikProps={formikProps} />
+
+            <FormField id="name" name="name" type="text" label="Nombre:" placeholder="Tu nombre" autoComplete="given-name" formikProps={formikProps} />
+
+            <FormField
+                id="firstSurname"
+                name="firstSurname"
+                type="text"
+                label="Primer apellido:"
+                placeholder="Tu primer apellido"
+                autoComplete="family-name"
+                formikProps={formikProps}
+            />
+
             <FormField
                 id="secondSurname"
                 name="secondSurname"
                 type="text"
                 label="Segundo apellido:"
                 placeholder="Tu segundo apellido"
+                autoComplete="additional-name"
+                required={false}
                 formikProps={formikProps}
             />
 
             <FormRowFieldDateGender>
-                <Col>
+                <Col xs={12} md={6}>
                     <BootstrapForm.Label htmlFor="gender">Género:</BootstrapForm.Label>
+
                     <Field
                         as={BootstrapForm.Select}
                         id="gender"
@@ -91,22 +117,24 @@ const SignUpFormSecondStep = ({ formikProps, nextStepFunction, previousStepFunct
                         <option value="female">Mujer</option>
                         <option value="other">Otro</option>
                     </Field>
-                    <BootstrapForm.Text className="text-muted">Selecciona tu género</BootstrapForm.Text>
+
+                    <BootstrapForm.Text className="text-muted">Selecciona tu género.</BootstrapForm.Text>
+
                     <ErrorMessage component="div" name="gender" className="invalid-feedback" />
                 </Col>
-            </FormRowFieldDateGender>
 
-            <FormRowFieldDateGender>
-                <Col>
+                <Col xs={12} md={6}>
                     <BootstrapForm.Label htmlFor="birthDate">Fecha de nacimiento:</BootstrapForm.Label>
+
                     <Field
                         as={BootstrapForm.Control}
                         id="birthDate"
                         type="date"
                         name="birthDate"
-                        max={new Date().toISOString().split('T')[0]}
+                        max={getLocalDate()}
                         className={formikProps.touched.birthDate && formikProps.errors.birthDate ? 'is-invalid' : ''}
                     />
+
                     <ErrorMessage component="div" name="birthDate" className="invalid-feedback" />
                 </Col>
             </FormRowFieldDateGender>
@@ -118,7 +146,7 @@ const SignUpFormSecondStep = ({ formikProps, nextStepFunction, previousStepFunct
                     name="isDependentFamilyMember"
                     checked={values.isDependentFamilyMember}
                     onChange={handleDependentCheckboxChange}
-                    label="Tengo un socio familiar y soy dependiente de él. Quiero hacerme socio familiar"
+                    label="Tengo un socio familiar y soy dependiente económicamente de él. Quiero hacerme socio familiar."
                 />
 
                 {values.isDependentFamilyMember && (
@@ -129,6 +157,7 @@ const SignUpFormSecondStep = ({ formikProps, nextStepFunction, previousStepFunct
                             type="text"
                             label="Nombre y apellidos del socio familiar:"
                             placeholder="Nombre y apellidos"
+                            autoComplete="off"
                             formikProps={formikProps}
                         />
                     </div>
@@ -137,12 +166,13 @@ const SignUpFormSecondStep = ({ formikProps, nextStepFunction, previousStepFunct
 
             <ButtonRow>
                 <Col>
-                    <Button variant="primary" size="lg" onClick={previousStepFunction}>
+                    <Button type="button" variant="primary" size="lg" onClick={previousStepFunction}>
                         Atrás
                     </Button>
                 </Col>
+
                 <Col>
-                    <Button variant="primary" size="lg" onClick={nextStepFunction} disabled={isSecondStepNextButtonDisabled(formikProps)}>
+                    <Button type="button" variant="primary" size="lg" onClick={nextStepFunction} disabled={isSecondStepNextButtonDisabled(formikProps)}>
                         Siguiente
                     </Button>
                 </Col>
